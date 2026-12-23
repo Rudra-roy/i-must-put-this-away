@@ -14,8 +14,9 @@ REC = """async () => { window.__vo = []; const f0 = sfx; sfx = async (n, o) => {
   await soundOn(); const d = A.ctx.createMediaStreamDestination(); A.master.connect(d); const r = window.__rec = new MediaRecorder(d.stream, {mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 160000}); window.__chunks = [];
   r.ondataavailable = e => __chunks.push(e.data); const t = new Promise(ok => r.onstart = () => ok(Date.now() / 1000)); r.start(1000); return t; }"""
 STOP = """async () => { await new Promise(ok => { __rec.onstop = ok; __rec.stop(); }); const b = new Uint8Array(await new Blob(__chunks).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); }"""
-async def chapter(b, port, n, gate):
+async def chapter(pw, port, n, gate):
     async with gate:
+        b = await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])   # a browser each: they do not wait for one another
         d = f'{TMP}/{n}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d); cx = await b.new_context(viewport=dict(width=W, height=H)); p = await cx.new_page(); err = []; p.on('pageerror', lambda e: err.append(str(e)[:200]))
         await p.goto(f'http://127.0.0.1:{port}/play/?ch={n}&auto=1500'); await p.wait_for_function('window.__ready'); a0 = await p.evaluate(REC); frames = []; cdp = await cx.new_cdp_session(p)
         def on(e):
@@ -25,7 +26,7 @@ async def chapter(b, port, n, gate):
             await asyncio.sleep(.25); c = await p.evaluate("[+__game.beat.split('.')[0] || 0, !!window.__done]")
             if c[0] > n or c[1]: break
         if n == 6: await asyncio.sleep(12)
-        await cdp.send('Page.stopScreencast'); t1 = await p.evaluate('Date.now() / 1000'); log = await p.evaluate('({beats: __beats.map(([b, t]) => [b, (performance.timeOrigin + t) / 1000]), vo: __vo})'); open(f'{d}/a.webm', 'wb').write(base64.b64decode(await p.evaluate(STOP))); await cx.close()
+        await cdp.send('Page.stopScreencast'); t1 = await p.evaluate('Date.now() / 1000'); log = await p.evaluate('({beats: __beats.map(([b, t]) => [b, (performance.timeOrigin + t) / 1000]), vo: __vo})'); open(f'{d}/a.webm', 'wb').write(base64.b64decode(await p.evaluate(STOP))); await cx.close(); await b.close()
         t0 = frames[0][0]; json.dump(dict(beats=[[b, round(t - t0, 2)] for b, t in log['beats']], vo=[[i, round(t - t0, 2), round(u, 2)] for i, t, u in log['vo']], length=round(t1 - t0, 2)), open(f'{TMP}/{n}.json', 'w')); ts = [f[0] for f in frames] + [max(t1, frames[-1][0] + .05)]
         with open(f'{d}/list.txt', 'w') as o:
             for i, (t, f) in enumerate(frames): o.write(f"file '{os.path.abspath(f)}'\nduration {max(.001, ts[i + 1] - t):.4f}\n")
@@ -35,7 +36,7 @@ async def chapter(b, port, n, gate):
 async def main():
     which = [int(c) for c in (sys.argv[1] if len(sys.argv) > 1 else '123456')]; os.makedirs(TMP, exist_ok=True); port = serve(); gate = asyncio.Semaphore(3)
     async with async_playwright() as pw:
-        b = await pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']); L = await asyncio.gather(*[chapter(b, port, n, gate) for n in which]); await b.close()
+        L = await asyncio.gather(*[chapter(pw, port, n, gate) for n in which])
     print(f'total {sum(L) / 60:.1f} minutes')
     if len(which) == 6:
         open(f'{TMP}/all.txt', 'w').write(''.join(f"file '{n}.mp4'\n" for n in which)); os.makedirs('site/video', exist_ok=True)
