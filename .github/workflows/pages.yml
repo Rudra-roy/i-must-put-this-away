@@ -10,6 +10,8 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
+      - name: Mark the game files with this version, so browsers do not keep old ones
+        run: sed -i -E "s/(style\.css|engine\.js|beats\.js)\"/\1?v=${GITHUB_SHA::8}\"/" site/play/index.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: d

@@ -4,7 +4,7 @@
 const Q = new URLSearchParams(location.search), $ = id => document.getElementById(id);
 const SPEED = +Q.get('speed') || 1, AUTO = Q.has('auto');           // for testing and video capture
 const CALM = Q.has('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-const IMG = '../assets/img/', SND = '../assets/audio/';
+const IMG = '../assets/img/', SND = '../assets/audio/', VER = new URL(document.currentScript.src).search; // ?v=… is added when the site is published, so a browser never mixes old and new files
 const wait = ms => new Promise(r => setTimeout(r, ms / SPEED));
 const now = () => performance.now() * SPEED;
 const EASE = { lin: t => t, in: t => t * t * t, out: t => 1 - (1 - t) ** 3, io: t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2,
@@ -210,13 +210,15 @@ function frame() {
 }
 
 /* ---------- sound ---------- */
-const A = { ctx: null, buf: {}, have: null, vo: {}, loops: {}, muted: false, log: [], voiceEnd: 0 };
+const A = { ctx: null, buf: {}, raw: {}, have: null, vo: {}, loops: {}, muted: false, log: [], voiceEnd: 0 };
 async function soundOn() {
   if (A.ctx) return A.ctx.resume(); const X = window.AudioContext || window.webkitAudioContext; if (!X) return;
   // the compressor is a limiter: it stops voice and sounds together from distorting
   A.ctx = new X(); A.master = A.ctx.createGain(); const lim = A.ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .15; A.master.connect(lim); lim.connect(A.ctx.destination); A.master.gain.value = A.muted ? 0 : 1; A.amb = A.ctx.createGain(); A.amb.connect(A.master);
 }
-async function buffer(name) { if (!A.ctx) return null; return A.buf[name] ??= fetch(SND + name + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => A.ctx.decodeAudioData(b)).catch(() => null); }
+// download early (works before the first click), decode when sound is on; a failed download is tried again the next time it is asked for
+const raw = name => A.raw[name] ??= fetch(SND + name + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).catch(() => { delete A.raw[name]; return null; });
+async function buffer(name) { if (!A.ctx) return null; return A.buf[name] ??= raw(name).then(b => b && A.ctx.decodeAudioData(b)).catch(() => null).then(b => { delete A.raw[name]; if (!b) delete A.buf[name]; return b; }); }
 async function sfx(name, o = {}) {
   A.log.push(name); if (o.delay) await wait(o.delay); const b = await buffer(name); if (!b) return null;
   const s = A.ctx.createBufferSource(), g = A.ctx.createGain(); s.buffer = b; s.playbackRate.value = o.rate || 1; g.gain.value = o.vol ?? 1; let n = s;
@@ -230,8 +232,8 @@ async function loop(name, vol = .5, ms = 1500, o = {}) { // start, or change the
   if (!vol) return; A.loops[name] = sfx(name, { ...o, loop: true, vol: 0, amb: true }); const c = await A.loops[name]; c && c.fade(vol, ms);
 }
 const quiet = (ms = 400) => Promise.all(Object.keys(A.loops).map(n => loop(n, 0, ms)));
-let voice = null;
-async function speak(id, o = {}) { voice?.stop(140); voice = null; if (!A.vo[id]) return 0; const v = voice = await sfx('vo/' + id, { vol: 1, ...o }); if (v) A.voiceEnd = now() + v.dur * 1000; return v ? v.dur * 1000 : 0; }
+let voice = null, turn = 0;
+async function speak(id, o = {}) { voice?.stop(140); voice = null; const me = ++turn; if (!A.vo[id]) return 0; const v = await sfx('vo/' + id, { vol: 1, ...o }); if (v && me !== turn) { v.stop(0); return 0; } /* came too late: someone else is speaking */ voice = v; if (v) A.voiceEnd = now() + v.dur * 1000; return v ? v.dur * 1000 : 0; }
 
 /* ---------- hands: clicks and keys ---------- */
 const In = { waiters: [], lastInput: 0, block: true };

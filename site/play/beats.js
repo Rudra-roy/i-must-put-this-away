@@ -13,7 +13,7 @@ const say = async (o = {}) => { // the next line of this beat: write, tick, wait
   J.at = J.hist.length; tickOff();
 };
 const lines = async (n, o) => { while (n--) await say(o); };
-const john = async (o = {}) => { const e = items[at++], ms = await Promise.race([speak(e.j, { vol: o.vol ?? .95, lp: o.lp, pan: o.pan }), wait(700)]); await caption(e.text, { ...o, ms: Math.max(o.ms || 0, (ms || 0) + 250) }); }; // the slip stays until he has finished
+const john = async (o = {}) => { const e = items[at++], ms = await Promise.race([speak(e.j, { vol: o.vol ?? .95, lp: o.lp, pan: o.pan }), wait(5000)]); await caption(e.text, { ...o, ms: Math.max(o.ms || 0, (ms || 0) + 250) }); }; // the slip stays until he has finished
 const L_ = (n, a, ms = 900, e = 'io') => to(lay(n), { a }, ms, e);
 const P_ = (id, o, ms = 600, e = 'io') => to(prop(id, {}), o, ms, e);
 const tint = (r, g, b, ms = 2500) => { const o = { r: S.tint[0], g: S.tint[1], b: S.tint[2] }; const p = to(o, { r, g, b }, ms, 'lin'); const iv = setInterval(() => { S.tint = [o.r, o.g, o.b]; if (Math.abs(o.r - r) + Math.abs(o.g - g) + Math.abs(o.b - b) < .5) { S.tint = [r, g, b]; clearInterval(iv); } }, 60); J.el.style.filter = r + g + b < 520 ? 'brightness(.84)' : ''; return p; };
@@ -152,17 +152,19 @@ const NEED = { 1: ['outside', 'plaster', 'grain', 'wp_base_a', 'wp_base_b', 'wp_
   4: ['light_moon', 'wp_fig_back', 'wp_fig_head', 'wp_fig_hands', 'wp_fig_push', 'woman_hand', 'strike_4', 'strike_5'], 5: ['mark_dark', 'rain', 'page_fill_1', 'page_fill_2', 'page_fill_3', 'page_fill_4', 'strike_6', 'strike_7'], 6: ['page_fill_5', 'scraps', 'jennie_door', 'key', 'strike_8'] };
 const SOUNDS = ['pencil', 'finger', 'steps_up', 'steps_down', 'handle', 'scrape', 'door_soft', 'door_far', 'trunk', 'wind', 'room', 'page', 'strike'];
 async function run() {
-  STORY = await (await fetch('story.json')).json(); G.second = Q.has('second') || !!localStorage.getItem('yw_second');
-  try { S.barList = await (await fetch(IMG + 'bars.json')).json(); } catch { } S.barA = S.barList.x.map(() => ({ v: 0 }));
-  try { A.vo = Object.fromEntries((await (await fetch(SND + 'vo/index.json')).json()).map(v => [v, 1])); } catch { }
+  const get = u => fetch(u + VER).then(r => r.json()), bars = get(IMG + 'bars.json'), vo = get(SND + 'vo/index.json'); bars.catch(() => {}); vo.catch(() => {});
+  STORY = await get('story.json'); G.second = Q.has('second') || !!localStorage.getItem('yw_second');
+  try { S.barList = await bars; } catch { } S.barA = S.barList.x.map(() => ({ v: 0 }));
+  try { A.vo = Object.fromEntries((await vo).map(v => [v, 1])); } catch { }
   await document.fonts.load('47px Hand'); document.fonts.load('bold 92px Hand'); await document.fonts.load('47px Print');
   setup[0](); await load([...NEED[1], ...(G.second ? ['wp_replay_1', 'wp_replay_2', 'wp_replay_3'] : [])]); requestAnimationFrame(frame);
   const later = [2, 3, 4, 5, 6].reduce((p, n) => p.then(() => load(NEED[n])).then(() => { if (n === 2) tintSheet(); }), Promise.resolve()); window.__ready = true;
   const jump = Q.get('beat'); let start = jump ? +jump.split('.')[0] : +Q.get('ch') || +sessionStorage.getItem('yw_ch') || 1; if (!(start >= 1 && start <= 6)) start = 1;
+  prefetch(start);
   if (!jump) await title(false); else { if (!AUTO) document.addEventListener('pointerdown', soundOn, { once: true }); }
   SOUNDS.forEach(buffer); if (start > 1) await later; T.on = false;
   for (chapter = start; chapter <= 6; chapter++) {
-    await load(NEED[chapter]); if (chapter > 1) { await load(NEED[2]); inkWomen || tintSheet(); } sessionStorage.setItem('yw_ch', chapter); setup[0](); setup[chapter](); ghost(chapter); const list = CH(chapter); STORY && list.forEach(b => STORY[b].forEach(e => e.id && speakPreload(e)));
+    await load(NEED[chapter]); if (chapter > 1) { await load(NEED[2]); inkWomen || tintSheet(); } sessionStorage.setItem('yw_ch', chapter); setup[0](); setup[chapter](); ghost(chapter); const list = CH(chapter); voices(chapter).forEach(buffer); voices(chapter + 1).forEach(raw);
     if (!(jump && chapter === start)) { if (chapter > 1 && chapter !== start && chapter !== 5) { S.dark = 1; await wait(500); to(S, { dark: 0 }, 1100, 'out'); } }
     for (const b of list) {
       if (jump && chapter === start && !run.hit) { if (b !== jump) { if (b === '2.1') { $('corner').hidden = true; $('cornerTorn').hidden = false; } if (chapter === 1) J.hist.push(...STORY[b].filter(e => e.t).map(e => e.t)); continue; } run.hit = true; if (chapter === 6 && +b.split('.')[1] > 5) { load(['plaster']); growField(); stage.classList.add('taken'); T.on = true; T.g = 1.25; C.on = true; G.finger = true; J.hurry = false; if (G.second) T.ghost = .5; } else if (chapter === 4 && b > '4.2') { G.figBase = b > '4.5' ? .22 : b === '4.5' ? .5 : .95; figure(G.figBase, 0); J.y = 14; J.el.hidden = false; J.up = true; G.creepOn = b > '4.5'; } else if (b !== '1.1' && b !== '3.1') { J.y = 0; J.el.hidden = false; J.up = true; } }
@@ -171,6 +173,7 @@ async function run() {
     if (chapter < 6) { voice = null; tickOff(); if (J.up) await sink(); if (chapter !== 4 && chapter !== 3) await to(S, { dark: 1 }, 900, 'in'); J.el.hidden = true; J.up = false; clearText(); }
   }
 }
-const speakPreload = e => { if (A.ctx && A.vo[e.id]) buffer('vo/' + e.id); };
+const voices = c => c > 6 ? [] : [...new Set(CH(c).flatMap(b => STORY[b].flatMap(e => [e.id, e.j, e.replayId])))].filter(i => A.vo[i]).map(i => 'vo/' + i); // hers and John's
+const prefetch = c => { voices(c).forEach(raw); SOUNDS.forEach(raw); }; // downloaded while the title page is open
 window.__game = { S, L, J, T, C, G, A, In, get beat() { return beatId; }, get at() { return at; } };
 run();
