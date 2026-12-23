@@ -1,5 +1,7 @@
 # What you can draw
 
+**Printable version with pictures: `drawing_storyboard.pdf`.** Its pale tracing pages replace the "draw over a print" notes below.
+
 The game already runs with stand-in pictures. Each drawing you finish replaces one of them, so you can stop after any number of drawings and the game is still complete.
 
 **How to draw:** black ink or a dark pen on plain white paper, about as big as your hand or bigger. Close the outline of a figure all the way round; the inside is filled with paper colour for you. A scan at 300 dpi is best. A phone photo in daylight, taken from straight above, also works.
