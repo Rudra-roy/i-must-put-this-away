@@ -1,5 +1,9 @@
 # What you can draw
 
+**START HERE: `draw_simple.pdf`.** Five easy sheets: scribbles, two traced hands, easy shapes to go over, and a shadow to fill in. One photo per sheet, put in with `python3 tools/replace.py --sheet photo.jpg 1` (the sheet's number). Everything else on this page is optional and can stay as it is.
+
+**Handwriting: done.** `fonts/Hironfont-Regular.ttf` goes through `python3 tools/make_font.py`, which cleans it, spaces it and makes bold and italic.
+
 **Printable version with pictures: `drawing_storyboard.pdf`.** Its pale tracing pages replace the "draw over a print" notes below.
 
 The game already runs with stand-in pictures. Each drawing you finish replaces one of them, so you can stop after any number of drawings and the game is still complete.

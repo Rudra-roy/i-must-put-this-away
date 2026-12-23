@@ -155,7 +155,7 @@ async function run() {
   STORY = await (await fetch('story.json')).json(); G.second = Q.has('second') || !!localStorage.getItem('yw_second');
   try { S.barList = await (await fetch(IMG + 'bars.json')).json(); } catch { } S.barA = S.barList.x.map(() => ({ v: 0 }));
   try { A.vo = Object.fromEntries((await (await fetch(SND + 'vo/index.json')).json()).map(v => [v, 1])); } catch { }
-  await document.fonts.load('47px Hand'); await document.fonts.load('47px Print');
+  await document.fonts.load('47px Hand'); document.fonts.load('bold 92px Hand'); await document.fonts.load('47px Print');
   setup[0](); await load([...NEED[1], ...(G.second ? ['wp_replay_1', 'wp_replay_2', 'wp_replay_3'] : [])]); requestAnimationFrame(frame);
   const later = [2, 3, 4, 5, 6].reduce((p, n) => p.then(() => load(NEED[n])).then(() => { if (n === 2) tintSheet(); }), Promise.resolve()); window.__ready = true;
   const jump = Q.get('beat'); let start = jump ? +jump.split('.')[0] : +Q.get('ch') || +sessionStorage.getItem('yw_ch') || 1; if (!(start >= 1 && start <= 6)) start = 1;

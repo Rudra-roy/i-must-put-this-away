@@ -1,6 +1,9 @@
 @font-face { font-family: Fell; src: url(assets/fonts/imfell.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Fell; font-style: italic; src: url(assets/fonts/imfell-italic.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Hand; src: url(assets/fonts/caveat.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Hand; src: url(assets/fonts/hand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Hand; font-weight: 700; src: url(assets/fonts/hand_bold.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Hand; font-style: italic; src: url(assets/fonts/hand_italic.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Hand; font-weight: 700; font-style: italic; src: url(assets/fonts/hand_bolditalic.woff2) format("woff2"); font-display: swap; }
 
 :root {
   --paper: #E8DFC8; --shade: #CFC3A6; --ink: #1E1A15; --graph: #5B554A; --rim: #F3ECDA; --yellow: #C8B03A;
