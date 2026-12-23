@@ -67,7 +67,7 @@ c2_029,2,2.7,"It shows only when the sun is low, and only if I do not look strai
 c2_030,2,2.7,"That is Jennie. She has a soft step, but she hums. I like her. I do like her. She thinks it was a pencil that made me ill.",,"[SFX: a woman humming on the stairs, and a tray with one loose cup]"
 c3_001,3,3.2,"The Fourth is over, and so am I.",SLOW: speak more slowly than normal (a little slower).,"[WORDLESS: The nursery at dusk, heard rather than seen. Below: plates, a child running, a string of firecracke"
 c3_002,3,3.2,"Mother came for a week, and Nellie with all her children. John had prescribed me some company. In small doses, he said, like brandy.",,
-c3_003,3,3.2,"I did nothing. Jennie did it all. I was shown — helped down at four o'clock and put in the good chair, and people came and were cheerful at me.","SELF-CORRECTION: say 'shown', a tiny hitch, then correct to 'helped'.",
+c3_003,3,3.2,"I did nothing. Jennie did it all. I was shown — helped down at four o'clock, put in the good chair, and people came and were cheerful at me.","SELF-CORRECTION: say 'shown', a tiny hitch, then correct to 'helped'.",
 c3_004,3,3.2,The children asked to see the nursery. John told them it was being used.,,
 c3_005,3,3.2,"Mother said I looked rested. She said it twice, and the second time she said it to John.",SLOW: speak more slowly than normal (a little slower).,
 c3_006,3,3.2,Nobody had asked me. I should have said a little tired.,"SLOW: speak more slowly than normal (a little slower). Mid-line hold: pause about 1 second at the break, no longer.",[JOHN-VO: You did splendidly. Only a little tired.]
@@ -78,7 +78,7 @@ c3_010,3,3.3,I am not supposed to think about things.,SLOW: speak more slowly th
 c3_011,3,3.3,"A friend of mine was under him. They put her to bed for six weeks and fed her on milk. She was not to sew, or sit up, or hold a pen.",SLOW: speak more slowly than normal (a little slower).,
 c3_012,3,3.3,"I asked her what he was like. She said, imagine John with a whole building.",SLOW: speak more slowly than normal (a little slower).,
 c3_013,3,3.3,She writes very short letters now. They are mostly weather.,"FRAGMENTING: read it normally, slow and tired. I add the glitch in editing. SLOW: speak more slowly than normal (a little slower).",
-c3_014,3,3.4,"So I made up my mind to talk to John sensibly. I had it all in order beforehand, first and second and third. First went quite well. Then I said that what frightens me is","INTERRUPTED: stop on the last word as if John walked in. Do not finish the thought, do not drop your voice. SLOW: speak more slowly than normal (a little slower).",
+c3_014,3,3.4,"So I made up my mind to talk to John sensibly. I had it all in order beforehand, first and second and third. First went quite well. Then I said what frightens me is","INTERRUPTED: stop on the last word as if John walked in. Do not finish the thought, do not drop your voice. SLOW: speak more slowly than normal (a little slower).",
 c3_015,3,3.4,"He carried me up to bed himself. He is strong, and there is not much of me, and from the landing it must have looked like a wedding.",SLOW: speak more slowly than normal (a little slower).,"[JOHN-VO: Are you resting, dear?]"
 c3_016,3,3.4,I did not get to third.,SLOW: speak more slowly than normal (about half speed).,
 c3_017,3,3.5,"I lie here and do the pattern. It is the only exercise I am let. I start in the corner by the door, and I may not stop until it comes out somewhere.",SLOW: speak more slowly than normal (a little slower).,
@@ -87,12 +87,12 @@ c3_019,3,3.5,"But it has changed, or I have learned how to look. There are lines
 c3_020,3,3.5,There are too many for joins.,"FRAGMENTING: read it normally, slow and tired. I add the glitch in editing. SLOW: speak more slowly than normal (about half speed).",
 c3_021,3,3.5,I counted the bars on the window. Then I counted the bars on the wall. They come to the same.,"SLOW: speak more slowly than normal (a little slower). Mid-line hold: pause about 1 second at the break, no longer.",
 c3_022,3,3.6,There was nobody there.,SLOW: speak more slowly than normal (a little slower).,[SFX: nothing. No scrape. The house is quiet.]
-c3_023,3,3.6,"I had the notebook under the blanket, and my hands folded, and my face ready. I did all that by myself.",SLOW: speak more slowly than normal (a little slower).,
+c3_023,3,3.6,"I had the notebook under the blanket, and my hands folded, and my face ready. I did all that myself.",SLOW: speak more slowly than normal (a little slower).,
 c3_024,3,3.6,I wonder how long I have been doing it.,"FRAGMENTING: read it normally, slow and tired. I add the glitch in editing. SLOW: speak more slowly than normal (about half speed).",
 c3_025,3,3.7,"I am glad of one thing. The baby does not have to sleep in here. If they had not given this room to me, then it would have been","INTERRUPTED: stop on the last word as if John walked in. Do not finish the thought, do not drop your voice. SLOW: speak more slowly than normal (a little slower).",
 c3_026,3,3.7,I shall not mention the paper to them again. I have got wise. But I can say it here. Behind the bars there is a,"INTERRUPTED: stop on the last word as if John walked in. Do not finish the thought, do not drop your voice. SLOW: speak more slowly than normal (a little slower).","[SFX: footsteps, door handle and paper scrape, almost on top of each other]"
 c3_027,3,3.7,Please let me finish one,"INTERRUPTED: stop on the last word as if John walked in. Do not finish the thought, do not drop your voice. FRAGMENTING: read it normally, slow and tired. I add the glitch in editing. SLOW: speak more slowly than normal (about half speed).","[SFX: paper scrape, with no footsteps first]"
-c4_001,4,4.1,John is asleep. I am the only one awake.,SLOW: speak more slowly than normal (a little slower).,"[SFX: paper scrape, then the door closing gently]"
+c4_001,4,4.1,John is asleep, and I am the only one awake.,SLOW: speak more slowly than normal (a little slower).,"[SFX: paper scrape, then the door closing gently]"
 c4_002,4,4.1,"I am writing by the moon. It comes in at one window and goes slowly round to the next, as if it were trying the locks.",SLOW: speak more slowly than normal (a little slower).,
 c4_003,4,4.1,The paper is different at night. By day it is only ugly. At night it looks as if somebody had carried a lamp in behind it.,SLOW: speak more slowly than normal (a little slower).,
 c4_004,4,4.2,After every meal I have to lie flat for one hour. John holds the watch. I am to keep perfectly still and let it do me good. I have been practicing.,SLOW: speak more slowly than normal (a little slower).,
@@ -125,11 +125,11 @@ c5_001,5,5.1,I am so much better. Everybody says so.,,
 c5_002,5,5.1,"I eat. I am quiet. I have something to look forward to in the mornings, and it has put some pink in me.",,
 c5_003,5,5.1,I laughed when he did. I did not tell him whose doing it was.,,[JOHN-VO: Look at the appetite. You see what rest can do?]
 c5_004,5,5.1,There is one week left. I used to count the weeks the other way.,,
-c5_005,5,5.2,"It rained for six days, and the smell came out. I noticed it our first afternoon here and was too polite to say.",,
+c5_005,5,5.2,"It rained for six days, and the smell came out. I noticed it our first afternoon here and was way too polite to say.",,
 c5_006,5,5.2,"It is not strong. It sits in the dining room like a guest nobody will own to. It gets to the landing before I do. I turn my head, quickly, and it is my hair.",,
 c5_007,5,5.2,For a while I thought I should have to burn the house down to get to the bottom of it. I mention that only because I have stopped.,,
 c5_008,5,5.2,"I know what it is now. I went from room to room, and shut my eyes, and thought. It smells yellow.",SLOW: speak more slowly than normal (about half speed).,
-c5_009,5,5.3,"I dropped my pencil, and it rolled off under the window, and I got down on the floor after it.",,
+c5_009,5,5.3,"I dropped my pencil, and it rolled off under the window, and I got down to the floor after it.",,
 c5_010,5,5.3,"It goes all the way round. It is about as high as a shoulder, if a person were on her hands and knees.",,[WORDLESS: The pencil rolls and stops. The room stays in its usual frame. Along the bottom of the wall a long 
 c5_011,5,5.3,"Somebody has gone round this room, and gone round it, and gone round it. It takes a great deal of going to wear a thing that smooth.",,
 c5_012,5,5.3,"I drew the first page out from behind the paper, to see what I had said about the room when we came. It is one short line. I read it several times.","Mid-line hold: pause about 1 second at the break, no longer.",
@@ -147,7 +147,7 @@ c5_023,5,5.5,It is getting hard to write here. There used to be more room on the
 c5_024,5,5.6,John has been asking Jennie about me. I heard them under the stairs. He had on his office voice. Does she sleep? Does she eat? Does she write?,"Mid-line hold: pause about 1 second at the break, no longer.",
 c5_025,5,5.6,"Not a word in weeks, said Jennie. She was so proud of me.",,
 c5_026,5,5.6,"Two days left. He will come and look for this. He will find it, and he will not be angry, and he will put his hand on my hand.",,
-c5_027,5,5.6,"So it had better go in where the pages are. There is plenty of room back there. I have put my arm in, and I did not come to the plaster.",SLOW: speak more slowly than normal (about half speed).,
+c5_027,5,5.6,"So it had better go where the pages are. There is plenty of room back there. I have put my arm in, and I did not come to the plaster.",SLOW: speak more slowly than normal (about half speed).,
 c5_028,5,5.6,Nobody is coming. I listened. I am putting it away myself.,SLOW: speak more slowly than normal (about half speed).,
 c6_001,6,6.1,I have it out again. It came back yellow.,SLOW: speak more slowly than normal (a little slower).,"[SFX: the notebook sliding down behind the wallpaper, a long way, and no sound of it landing]"
 c6_002,6,6.1,John was kept in town last night. Jennie offered to sleep in here with me. I told her I should rest so much better by myself.,SLOW: speak more slowly than normal (a little slower).,
@@ -155,7 +155,7 @@ c6_003,6,6.1,"It is a wonderful word, rest. You can shut any door with it.",SLOW
 c6_004,6,6.1,"The moon came round, and she began, and I got up to help.",SLOW: speak more slowly than normal (a little slower).,
 c6_005,6,6.2,She pushed.,SLOW: speak more slowly than normal (a little slower).,"[SFX: one short strip of wallpaper tearing, on each click]"
 c6_006,6,6.2,I pulled.,SLOW: speak more slowly than normal (a little slower).,"[SFX: a second strip, longer]"
-c6_007,6,6.2,"By morning we had it down as high as I can stretch, and halfway round. I do say we.",SLOW: speak more slowly than normal (a little slower).,"[SFX: a third strip, longer again]"
+c6_007,6,6.2,"By the morning we had it down as high as I can stretch, and halfway round. I do say we.",SLOW: speak more slowly than normal (a little slower).,"[SFX: a third strip, longer again]"
 c6_008,6,6.3,"They have carried out the furniture. We go home tomorrow. They left the bed, on account of the nails.",SLOW: speak more slowly than normal (a little slower).,
 c6_009,6,6.3,"Jennie stood and stared at the wall. I said I did it because it was so ugly. She laughed. She told me she had been longing to do it herself, all summer.",SLOW: speak more slowly than normal (a little slower).,
 c6_010,6,6.3,I expect she would.,SLOW: speak more slowly than normal (a little slower).,

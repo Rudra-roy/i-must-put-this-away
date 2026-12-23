@@ -273,7 +273,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c3_002` Mother came for a week, and Nellie with all her children. John had prescribed me some company. In small doses, he said, like brandy.
 
-`c3_003` I did nothing. Jennie did it all. I was shown — helped down at four o'clock and put in the good chair, and people came and were cheerful at me.  
+`c3_003` I did nothing. Jennie did it all. I was shown — helped down at four o'clock, put in the good chair, and people came and were cheerful at me.  
    ↳ *SELF-CORRECTION: say 'shown', a tiny hitch, then correct to 'helped'.*
 
 `c3_004` The children asked to see the nursery. John told them it was being used.
@@ -315,7 +315,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 **Beat 3.4**
 
-`c3_014` So I made up my mind to talk to John sensibly. I had it all in order beforehand, first and second and third. First went quite well. Then I said that what frightens me is  
+`c3_014` So I made up my mind to talk to John sensibly. I had it all in order beforehand, first and second and third. First went quite well. Then I said what frightens me is  
    ↳ *INTERRUPTED: stop on the last word as if John walked in. Do not finish the thought, do not drop your voice. SLOW: speak more slowly than normal (a little slower).*
 
 *(before this: [JOHN-VO: Are you resting, dear?])*
@@ -352,7 +352,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 `c3_022` There was nobody there.  
    ↳ *SLOW: speak more slowly than normal (a little slower).*
 
-`c3_023` I had the notebook under the blanket, and my hands folded, and my face ready. I did all that by myself.  
+`c3_023` I had the notebook under the blanket, and my hands folded, and my face ready. I did all that myself.  
    ↳ *SLOW: speak more slowly than normal (a little slower).*
 
 `c3_024` I wonder how long I have been doing it.  
@@ -386,7 +386,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 *(before this: [SFX: paper scrape, then the door closing gently])*
 
-`c4_001` John is asleep. I am the only one awake.  
+`c4_001` John is asleep, and I am the only one awake.  
    ↳ *SLOW: speak more slowly than normal (a little slower).*
 
 `c4_002` I am writing by the moon. It comes in at one window and goes slowly round to the next, as if it were trying the locks.  
@@ -522,7 +522,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 **Beat 5.2**
 
-`c5_005` It rained for six days, and the smell came out. I noticed it our first afternoon here and was too polite to say.
+`c5_005` It rained for six days, and the smell came out. I noticed it our first afternoon here and was way too polite to say.
 
 `c5_006` It is not strong. It sits in the dining room like a guest nobody will own to. It gets to the landing before I do. I turn my head, quickly, and it is my hair.
 
@@ -534,7 +534,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 **Beat 5.3**
 
-`c5_009` I dropped my pencil, and it rolled off under the window, and I got down on the floor after it.
+`c5_009` I dropped my pencil, and it rolled off under the window, and I got down to the floor after it.
 
 *(before this: [WORDLESS: The pencil rolls and stops. The room stays in its usual frame. Along the bottom of the wall a long )*
 
@@ -589,7 +589,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c5_026` Two days left. He will come and look for this. He will find it, and he will not be angry, and he will put his hand on my hand.
 
-`c5_027` So it had better go in where the pages are. There is plenty of room back there. I have put my arm in, and I did not come to the plaster.  
+`c5_027` So it had better go where the pages are. There is plenty of room back there. I have put my arm in, and I did not come to the plaster.  
    ↳ *SLOW: speak more slowly than normal (about half speed).*
 
 `c5_028` Nobody is coming. I listened. I am putting it away myself.  
@@ -634,7 +634,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 *(before this: [SFX: a third strip, longer again])*
 
-`c6_007` By morning we had it down as high as I can stretch, and halfway round. I do say we.  
+`c6_007` By the morning we had it down as high as I can stretch, and halfway round. I do say we.  
    ↳ *SLOW: speak more slowly than normal (a little slower).*
 
 

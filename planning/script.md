@@ -233,7 +233,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > Mother came for a week, and Nellie with all her children. John had prescribed me some company. In small doses, he said, like brandy.
 
-> I did nothing. Jennie did it all. I was {struck}shown{/struck} helped down at four o'clock and put in the good chair, and people came and were cheerful at me.
+> I did nothing. Jennie did it all. I was {struck}shown{/struck} helped down at four o'clock, put in the good chair, and people came and were cheerful at me.
 
 > The children asked to see the nursery. John told them it was being used.
 
@@ -263,7 +263,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 ### 3.4 First, second
 
-> {slow=24}So I made up my mind to talk to John sensibly. I had it all in order beforehand, first and second and third. First went quite well. Then I said that what frightens me is{cut}
+> {slow=24}So I made up my mind to talk to John sensibly. I had it all in order beforehand, first and second and third. First went quite well. Then I said what frightens me is{cut}
 
 [SFX: footsteps, door handle and paper scrape, closer together than before]
 
@@ -295,7 +295,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > {slow=16}There was nobody there.
 
-> {slow=16}I had the notebook under the blanket, and my hands folded, and my face ready. I did all that by myself.
+> {slow=16}I had the notebook under the blanket, and my hands folded, and my face ready. I did all that myself.
 
 > {slow=12}{frag}I wonder how long I have been doing it.
 
@@ -319,7 +319,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 ### 4.1 Awake
 
-> {slow=16}John is asleep. I am the only one awake.
+> {slow=16}John is asleep, and I am the only one awake.
 
 > {slow=24}I am writing by the moon. It comes in at one window and goes slowly round to the next, as if it were trying the locks.
 
@@ -425,7 +425,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 ### 5.2 The smell
 
-> It rained for six days, and the smell came out. I noticed it our first afternoon here and was too polite to say.
+> It rained for six days, and the smell came out. I noticed it our first afternoon here and was way too polite to say.
 
 > It is not strong. It sits in the dining room like a guest nobody will own to. It gets to the landing before I do. I turn my head, quickly, and it is my hair.
 
@@ -435,7 +435,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 ### 5.3 The mark
 
-> I dropped my pencil, and it rolled off under the window, and I got down on the floor after it.
+> I dropped my pencil, and it rolled off under the window, and I got down to the floor after it.
 
 [WORDLESS: The pencil rolls and stops. The room stays in its usual frame. Along the bottom of the wall a long rubbed mark darkens from left to right, as if something were passing along it: under the window, behind the washstand, behind the bed, out at the right edge of the screen. A pause while it goes round behind us. It comes in again at the left. A soft brushing sound keeps pace, like a sleeve against a wall.]
 
@@ -479,7 +479,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > Two days left. He will come and look for this. He will find it, and he will not be angry, and he will put his hand on my hand.
 
-> So it had better go in where the pages are. There is plenty of room back there. {slow=14}I have put my arm in, and I did not come to the plaster.
+> So it had better go where the pages are. There is plenty of room back there. {slow=14}I have put my arm in, and I did not come to the plaster.
 
 > {slow=12}Nobody is coming. I listened. I am putting it away myself.
 
@@ -511,7 +511,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 [SFX: a third strip, longer again]
 
-> {slow=16}By morning we had it down as high as I can stretch, and halfway round. I do say we.
+> {slow=16}By the morning we had it down as high as I can stretch, and halfway round. I do say we.
 
 ### 6.3 Not to be woken
 
