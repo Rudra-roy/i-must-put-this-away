@@ -5,3 +5,4 @@ assets_src/
 node_modules/
 build/
 __pycache__/
+/audio/

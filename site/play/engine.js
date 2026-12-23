@@ -276,7 +276,7 @@ async function write(el, tk, o = {}) {
   if (J.hurry && !o.noHurry) { In.block = false; new Promise(r => In.waiters.push(r)).then(() => hurry = true); }
   scratch(true); let owed = 0, t0 = now();
   for (const p of parts) {
-    if (p.cut) { scratch(false); return 'cut'; }
+    if (p.cut) { scratch(false); const left = voiceMs && !hurry && A.voiceEnd ? A.voiceEnd - now() - 120 : 0; if (left > 0) await wait(Math.min(left, 4000)); return 'cut'; }   // he takes it on her last word, not before
     if (p.p) { if (!hurry) { scratch(false); await wait(p.p); scratch(true); t0 = now(); owed = 0; } continue; }
     if (p.strike) { sfx('strike', { vol: .5 }); p.strike.classList.add('done'); if (!hurry) { await wait(420); t0 = now(); owed = 0; } continue; }
     if (p.f && !hurry && rnd() < .17) { pend.push(p); if (pend.length > 2 || rnd() < .3) { } } else p.el.classList.add('on');
