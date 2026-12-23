@@ -213,7 +213,8 @@ function frame() {
 const A = { ctx: null, buf: {}, have: null, vo: {}, loops: {}, muted: false, log: [], voiceEnd: 0 };
 async function soundOn() {
   if (A.ctx) return A.ctx.resume(); const X = window.AudioContext || window.webkitAudioContext; if (!X) return;
-  A.ctx = new X(); A.master = A.ctx.createGain(); A.master.connect(A.ctx.destination); A.master.gain.value = A.muted ? 0 : 1; A.amb = A.ctx.createGain(); A.amb.connect(A.master);
+  // the compressor is a limiter: it stops voice and sounds together from distorting
+  A.ctx = new X(); A.master = A.ctx.createGain(); const lim = A.ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .15; A.master.connect(lim); lim.connect(A.ctx.destination); A.master.gain.value = A.muted ? 0 : 1; A.amb = A.ctx.createGain(); A.amb.connect(A.master);
 }
 async function buffer(name) { if (!A.ctx) return null; return A.buf[name] ??= fetch(SND + name + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then(b => A.ctx.decodeAudioData(b)).catch(() => null); }
 async function sfx(name, o = {}) {

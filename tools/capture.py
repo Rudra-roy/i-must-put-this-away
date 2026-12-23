@@ -5,6 +5,10 @@ sys.path.insert(0, 'tools')
 from shoot import serve
 from playwright.async_api import async_playwright
 W, H, FPS, TMP = 1280, 720, 24, 'build/capture'
+LEVEL = 'volume=8dB,aresample=192000,alimiter=limit=0.5:attack=5:release=120:level=false,aresample=48000'   # the quiet room stays quiet, but can be heard on a laptop
+def poster():
+    from PIL import Image
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '700', '-i', 'site/video/playthrough.mp4', '-frames:v', '1', 'build/poster.png'], check=True); Image.open('build/poster.png').convert('RGB').save('site/video/poster.webp', quality=82)
 REC = """async () => { await soundOn(); const d = A.ctx.createMediaStreamDestination(); A.master.connect(d); const r = window.__rec = new MediaRecorder(d.stream, {mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 160000}); window.__chunks = [];
   r.ondataavailable = e => __chunks.push(e.data); const t = new Promise(ok => r.onstart = () => ok(Date.now() / 1000)); r.start(1000); return t; }"""
 STOP = """async () => { await new Promise(ok => { __rec.onstop = ok; __rec.stop(); }); const b = new Uint8Array(await new Blob(__chunks).arrayBuffer()); let s = ''; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return btoa(s); }"""
@@ -33,5 +37,5 @@ async def main():
     print(f'total {sum(L) / 60:.1f} minutes')
     if len(which) == 6:
         open(f'{TMP}/all.txt', 'w').write(''.join(f"file '{n}.mp4'\n" for n in which)); os.makedirs('site/video', exist_ok=True)
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/all.txt', '-c', 'copy', '-movflags', '+faststart', 'site/video/playthrough.mp4'], check=True); print(os.path.getsize('site/video/playthrough.mp4') // 1048576, 'MB')
-asyncio.run(main())
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{TMP}/all.txt', '-c:v', 'copy', '-af', LEVEL, '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', 'site/video/playthrough.mp4'], check=True); poster(); print(os.path.getsize('site/video/playthrough.mp4') // 1048576, 'MB')
+if __name__ == '__main__': asyncio.run(main())
