@@ -34,6 +34,9 @@ async def main():
             await p.evaluate("sessionStorage.setItem('yw_ch', 3)"); await p.reload(); await p.wait_for_function('window.__ready'); await p.click('#open'); await p.wait_for_function("window.__game.beat", timeout=30000); ok('refresh restarts the chapter', await p.evaluate('__game.beat') == '3.1', await p.evaluate('__game.beat'))
         async def calm():
             p = await page('?beat=5.4', reduced_motion='reduce'); i = await p.evaluate('boilI'); await p.wait_for_timeout(1500); ok('reduced motion stops the trembling', await p.evaluate('CALM && boilI') == i)
-        await asyncio.gather(still(), women(), back(), noback(), title(), calm()); await b.close()
+        two = asyncio.Semaphore(2)     # two pages at a time: more than that starves the animation on a busy computer
+        async def turn(f):
+            async with two: await f()
+        await still(); await asyncio.gather(*(turn(f) for f in (women, back, noback, title, calm))); await b.close()
     print('PASS' if not bad else 'FAIL: ' + ', '.join(bad)); sys.exit(bool(bad))
 asyncio.run(main())
