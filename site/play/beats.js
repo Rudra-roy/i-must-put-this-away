@@ -147,24 +147,23 @@ async function title(circling) {
   await soundOn(); sfx('page', { vol: .6 }); t.hidden = true; T.on = false; T.g = 0;
 }
 const CH = n => Object.keys(STORY).filter(b => b.split('.')[0] == n);
-const NEED = { 1: ['outside', 'plaster', 'grain', 'wp_base_a', 'wp_base_b', 'wp_base_c', 'room', 'bed', 'washstand', 'rings', 'mark', 'flap', 'patches', 'doorlight', 'light_day', 'ink_window', 'ink_rings', 'ink_brackets', 'trace_1', 'john_shoes', 'john_hand', 'door_open', 'page', 'corner', 'tick_1', 'tick_2', 'tick_3', 'strike_1', 'plaque'],
-  2: ['wp_eyes_a', 'wp_eyes_b', 'wp_pupils', 'wp_second', 'flap_open', 'john_coat', 'creep', 'jennie_hem', 'corner_torn', 'oldpage', 'dot_1', 'dot_2', 'strike_2'], 3: ['shadow_bars', 'wp_bars_a', 'wp_bars_b', 'john_shadow', 'trace_3', 'strike_3'],
-  4: ['light_moon', 'wp_fig_back', 'wp_fig_head', 'wp_fig_hands', 'wp_fig_push', 'woman_hand', 'strike_4', 'strike_5'], 5: ['mark_dark', 'rain', 'page_fill_1', 'page_fill_2', 'page_fill_3', 'page_fill_4', 'strike_6', 'strike_7'], 6: ['page_fill_5', 'scraps', 'jennie_door', 'key', 'strike_8'] };
 const SOUNDS = ['pencil', 'finger', 'steps_up', 'steps_down', 'handle', 'scrape', 'door_soft', 'door_far', 'trunk', 'wind', 'room', 'page', 'strike'];
+/* the loading screen: every picture, sound and voice is here before the notebook opens, so nothing can come late */
+async function everything({ img, snd }) {
+  const jobs = [...[...document.fonts].map(f => () => f.load()), ...img.map(n => () => pic(n).ready), ...snd.map(n => () => raw(n))], all = jobs.length; let done = 0, next = 0;
+  const show = () => { const p = Math.round(100 * done / all); $('loadBar').style.width = p + '%'; $('loadN').textContent = p + '%'; $('loading').setAttribute('aria-valuenow', p); }; show();
+  const hand = async () => { while (next < all) { const job = jobs[next++]; await Promise.race([job().catch(() => { }), new Promise(r => setTimeout(r, 120000))]); done++; show(); } };   // a file that never comes does not hold up the rest for ever
+  await Promise.all(Array.from({ length: 100 }, hand));
+}
 async function run() {
-  const get = u => fetch(u + VER).then(r => r.json()), bars = get(IMG + 'bars.json'), vo = get(SND + 'vo/index.json'); bars.catch(() => {}); vo.catch(() => {});
-  STORY = await get('story.json'); G.second = Q.has('second') || !!localStorage.getItem('yw_second');
-  try { S.barList = await bars; } catch { } S.barA = S.barList.x.map(() => ({ v: 0 }));
-  try { A.vo = Object.fromEntries((await vo).map(v => [v, 1])); } catch { }
-  await document.fonts.load('47px Hand'); document.fonts.load('bold 92px Hand'); await document.fonts.load('47px Print');
-  setup[0](); await load([...NEED[1], ...(G.second ? ['wp_replay_1', 'wp_replay_2', 'wp_replay_3'] : [])]); requestAnimationFrame(frame);
-  const later = [2, 3, 4, 5, 6].reduce((p, n) => p.then(() => load(NEED[n])).then(() => { if (n === 2) tintSheet(); }), Promise.resolve()); window.__ready = true;
+  const get = u => again(() => fetch(u + VER).then(r => r.json())), [story, bars, files] = await Promise.all([get('story.json'), get(IMG + 'bars.json'), get('../assets/files.json')]);
+  STORY = story; S.barList = bars; S.barA = bars.x.map(() => ({ v: 0 })); G.second = Q.has('second') || !!localStorage.getItem('yw_second'); A.vo = Object.fromEntries(files.snd.filter(n => n.startsWith('vo/')).map(n => [n.slice(3), 1]));
+  await everything(files); setup[0](); tintSheet(); requestAnimationFrame(frame); $('loading').remove(); window.__ready = true;
   const jump = Q.get('beat'); let start = jump ? +jump.split('.')[0] : +Q.get('ch') || +sessionStorage.getItem('yw_ch') || 1; if (!(start >= 1 && start <= 6)) start = 1;
-  prefetch(start);
   if (!jump) await title(false); else { if (!AUTO) document.addEventListener('pointerdown', soundOn, { once: true }); }
-  SOUNDS.forEach(buffer); if (start > 1) await later; T.on = false;
+  SOUNDS.forEach(buffer); T.on = false;
   for (chapter = start; chapter <= 6; chapter++) {
-    await load(NEED[chapter]); if (chapter > 1) { await load(NEED[2]); inkWomen || tintSheet(); } sessionStorage.setItem('yw_ch', chapter); setup[0](); setup[chapter](); ghost(chapter); const list = CH(chapter); voices(chapter).forEach(buffer); voices(chapter + 1).forEach(raw);
+    sessionStorage.setItem('yw_ch', chapter); setup[0](); setup[chapter](); ghost(chapter); const list = CH(chapter); voices(chapter).forEach(buffer);
     if (!(jump && chapter === start)) { if (chapter > 1 && chapter !== start && chapter !== 5) { S.dark = 1; await wait(500); to(S, { dark: 0 }, 1100, 'out'); } }
     for (const b of list) {
       if (jump && chapter === start && !run.hit) { if (b !== jump) { if (b === '2.1') { $('corner').hidden = true; $('cornerTorn').hidden = false; } if (chapter === 1) J.hist.push(...STORY[b].filter(e => e.t).map(e => e.t)); continue; } run.hit = true; if (chapter === 6 && +b.split('.')[1] > 5) { load(['plaster']); growField(); stage.classList.add('taken'); T.on = true; T.g = 1.25; C.on = true; G.finger = true; J.hurry = false; if (G.second) T.ghost = .5; } else if (chapter === 4 && b > '4.2') { G.figBase = b > '4.5' ? .22 : b === '4.5' ? .5 : .95; figure(G.figBase, 0); J.y = 14; J.el.hidden = false; J.up = true; G.creepOn = b > '4.5'; } else if (b !== '1.1' && b !== '3.1') { J.y = 0; J.el.hidden = false; J.up = true; } }
@@ -174,6 +173,5 @@ async function run() {
   }
 }
 const voices = c => c > 6 ? [] : [...new Set(CH(c).flatMap(b => STORY[b].flatMap(e => [e.id, e.j, e.replayId])))].filter(i => A.vo[i]).map(i => 'vo/' + i); // hers and John's
-const prefetch = c => { voices(c).forEach(raw); SOUNDS.forEach(raw); }; // downloaded while the title page is open
 window.__game = { S, L, J, T, C, G, A, In, get beat() { return beatId; }, get at() { return at; } };
 run();

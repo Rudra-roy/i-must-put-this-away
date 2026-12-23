@@ -26,7 +26,7 @@ function bound(im) { // most full-frame layers are mostly empty: remember the pa
   im.box = c < 0 ? [0, 0, 1, 1] : [Math.max(0, a - 1) * 8, Math.max(0, b - 1) * 8, Math.min(240, c + 2) * 8, Math.min(135, e + 2) * 8];
 }
 function pic(name) {
-  if (!pics[name]) { const im = pics[name] = new Image(); im.ready = new Promise(r => { im.onload = () => { bound(im); nPics++; r(); }; im.onerror = () => { im.bad = true; console.warn('missing picture', name); r(); }; }); im.src = IMG + name + '.webp'; }
+  if (!pics[name]) { const im = pics[name] = new Image(); im.ready = new Promise(r => { im.onload = () => { bound(im); nPics++; r(); }; let tries = 0; im.onerror = () => { if (++tries < 3) return setTimeout(() => im.src = IMG + name + '.webp', 1500); im.bad = true; console.warn('missing picture', name); r(); }; }); im.src = IMG + name + '.webp'; }
   return pics[name];
 }
 const load = names => Promise.all(names.map(n => pic(n).ready));
@@ -217,7 +217,8 @@ async function soundOn() {
   A.ctx = new X(); A.master = A.ctx.createGain(); const lim = A.ctx.createDynamicsCompressor(); lim.threshold.value = -6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .15; A.master.connect(lim); lim.connect(A.ctx.destination); A.master.gain.value = A.muted ? 0 : 1; A.amb = A.ctx.createGain(); A.amb.connect(A.master);
 }
 // download early (works before the first click), decode when sound is on; a failed download is tried again the next time it is asked for
-const raw = name => A.raw[name] ??= fetch(SND + name + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).catch(() => { delete A.raw[name]; return null; });
+const again = async (f, n = 3) => { for (;;) try { return await f(); } catch (e) { if (!--n) throw e; await new Promise(r => setTimeout(r, 1500)); } };
+const raw = name => A.raw[name] ??= again(() => fetch(SND + name + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))).catch(() => { delete A.raw[name]; return null; });
 async function buffer(name) { if (!A.ctx) return null; return A.buf[name] ??= raw(name).then(b => b && A.ctx.decodeAudioData(b)).catch(() => null).then(b => { delete A.raw[name]; if (!b) delete A.buf[name]; return b; }); }
 async function sfx(name, o = {}) {
   A.log.push(name); if (o.delay) await wait(o.delay); const b = await buffer(name); if (!b) return null;
@@ -248,9 +249,9 @@ const click = () => { In.block = false; return Promise.race([new Promise(r => In
 $('mute').onclick = () => { A.muted = !A.muted; $('mute').classList.toggle('off', A.muted); $('mute').setAttribute('aria-pressed', A.muted); $('mute').setAttribute('aria-label', A.muted ? 'sound off' : 'sound on'); if (A.ctx) A.master.gain.setTargetAtTime(A.muted ? 0 : 1, A.ctx.currentTime, .03); };
 
 /* ---------- hints: shown when they are needed, gone with the next click ---------- */
-const Hint = { t: 0, off: 0, told: {}, n: 0, tries: 0 };
+const Hint = { t: 0, off: 0, told: {}, n: 0, tries: 0, keep: 0 };   // keep: an answer to an early click stays long enough to be read
 function hint(text, ms = 9000) { clearTimeout(Hint.off); $('hint').textContent = text; $('hint').classList.add('on'); Hint.off = setTimeout(hintOff, ms / SPEED); }
-function hintOff() { clearTimeout(Hint.t); clearTimeout(Hint.off); $('hint').classList.remove('on'); }
+function hintOff() { clearTimeout(Hint.t); if (now() < Hint.keep) return; clearTimeout(Hint.off); $('hint').classList.remove('on'); }
 function hintOnce(key, text, ms) { if (Hint.told[key]) return; Hint.told[key] = 1; hint(text, ms); }
 function hintClick() { // the game is waiting for the player
   clearTimeout(Hint.t); Hint.tries = 0; const first = Hint.n++ < 3, back = !first && !$('corner').hidden && J.hist.length > 3 && !Hint.told.back, later = (ms, f) => { Hint.t = setTimeout(f, ms / SPEED); }, idle = ms => later(ms, () => hint('Click anywhere to go on.', 60000));
@@ -258,9 +259,9 @@ function hintClick() { // the game is waiting for the player
   else later(2500, () => { if (G.creep && !Hint.told['still' + chapter]) { hintOnce('still' + chapter, 'Click to go on. Or keep still, and watch the wall.', 8000); idle(24000); } else idle(G.creep ? 24000 : 6500); });
 }
 function early() { // a click while there is nothing to click
-  if (In.waiters.length || In.onpress || !$('title').hidden) return; if (++Hint.tries < 2) return; if (!J.up && !stage.classList.contains('taken')) hintOnce('gone' + chapter, Hint.n ? 'The notebook is gone. Wait.' : 'Wait a moment.', 4000); else if (J.up && !J.hurry) hintOnce('hurry', 'She cannot be hurried. Wait for the tick.', 5000);
+  if (In.waiters.length || In.onpress || !$('title').hidden) return; if (++Hint.tries < 2) return; const told = Object.keys(Hint.told).length; if (!J.up && !stage.classList.contains('taken')) hintOnce('gone' + chapter, Hint.n ? 'The notebook is gone. Wait.' : 'Wait a moment.', 4000); else if (J.up && !J.hurry) hintOnce('hurry', 'She cannot be hurried. Wait for the tick.', 5000); if (Object.keys(Hint.told).length > told) Hint.keep = now() + 2500;
 }
-function help(on) { const h = $('help'); if (h.hidden !== on) return; h.hidden = !on; $('helpBtn').setAttribute('aria-expanded', on); if (on) { hintOff(); stage.classList.add('helping'); $('helpClose').focus(); } else { stage.classList.remove('helping'); document.activeElement?.blur(); Hint.shut = now(); if (In.tickAt) hintClick(); } }
+function help(on) { const h = $('help'); if (h.hidden !== on) return; h.hidden = !on; $('helpBtn').setAttribute('aria-expanded', on); if (on) { Hint.keep = 0; hintOff(); stage.classList.add('helping'); $('helpClose').focus(); } else { stage.classList.remove('helping'); document.activeElement?.blur(); Hint.shut = now(); if (In.tickAt) hintClick(); } }
 $('helpBtn').onclick = () => { help($('help').hidden); }; $('helpClose').onclick = () => help(false);
 
 /* ---------- the journal ---------- */
