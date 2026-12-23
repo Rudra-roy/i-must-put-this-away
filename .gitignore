@@ -1,0 +1,7 @@
+video-director/
+*abstract.pdf
+recordings/
+assets_src/
+node_modules/
+build/
+__pycache__/

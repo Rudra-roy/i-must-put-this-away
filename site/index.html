@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Must Put This Away: a playable adaptation of “The Yellow Wall-Paper”</title>
+<meta name="description" content="A playable adaptation of Charlotte Perkins Gilman’s “The Yellow Wall-Paper” (1892). About 25 minutes, sound on, best on a computer.">
+<meta name="theme-color" content="#E8DFC8">
+<link rel="preload" href="assets/fonts/imfell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="wall">
+  <div class="plaque"><h1>I Must Put <span>This Away</span></h1></div>
+  <div class="slip">
+    <p>A playable adaptation of Charlotte Perkins Gilman’s <cite>“The Yellow Wall-Paper”</cite> (1892)</p>
+    <p><a class="open" href="play/">open the notebook</a></p>
+    <p class="small">About 25 minutes. Sound on. Best on a computer.</p>
+  </div>
+  <div class="tear" aria-hidden="true"></div>
+</header>
+
+<main>
+  <div class="growth" aria-hidden="true"><i></i><u></u><b></b></div>
+  <div class="growth right" aria-hidden="true"><i></i><u></u><b></b></div>
+
+  <section class="idea" aria-labelledby="h-idea">
+    <h2 id="h-idea">The idea</h2>
+    <figure>
+      <img src="assets/img/web_hatfield.webp" width="900" height="1056" alt="Engraving of a woman in an 1890s dress, writing on her lap in a rocking chair beside a tall window. The glazing bars behind her look like the bars of a cell.">
+      <figcaption>Joseph Henry Hatfield’s illustration for the story, 1892. It was printed over the words “I am sitting by the Window in this Atrocious Nursery.”</figcaption>
+    </figure>
+    <div class="words">
+      <p class="ask">If the reader could feel the removal of a journal, what would happen?</p>
+      <p>The narrator’s husband, John, is a doctor. He leaves her in that room, gives her rest and forbids her to write. She writes, but secretly, and the ugly pattern on the wallpaper becomes bars with a woman trapped behind them. My themes are confinement, forbidden writing and medical control.</p>
+      <p>In my version, the text box is her secret journal. John enters and it is removed from the screen mid-sentence, and the player cannot go back to read the lost sentence. When the player ceases to click, the pattern expands, because rest feeds it, as the rest cure feeds her illness.</p>
+      <p>I decided to go with a visual novel because it allows the player to experience control first hand. Paula Treichler (1984) interprets the wallpaper as a language of women, which is a counter-voice to the “sentence” of John’s diagnosis. Ian Bogost (2007) argues that games persuade through the rules players have to follow. I combine the two by making silencing one of those rules. The player is not only told that the narrator may not write, but has the writing taken from their own hands.</p>
+      <p>This story is important to me because I can see how much control can be mistaken for care, particularly when one person has the power to make decisions for another.</p>
+      <p class="small">From the project abstract, shortened by whole sentences.</p>
+    </div>
+  </section>
+
+  <section class="video" aria-labelledby="h-video">
+    <h2 id="h-video">A playthrough</h2>
+    <video controls preload="none" poster="video/poster.webp" aria-label="Recorded playthrough of the game">
+      <source src="video/playthrough.mp4" type="video/mp4">
+      <a href="video/playthrough.mp4">Download the recorded playthrough (MP4).</a>
+    </video>
+    <p class="small">For anyone who cannot play it, or would rather watch. It shows the ending.</p>
+  </section>
+
+  <section class="stages" aria-labelledby="h-stages">
+    <h2 id="h-stages">How the wallpaper changes</h2>
+    <p class="intro">The player looks at one room for the whole game, always from the same place. Only the wallpaper changes, one stage to a chapter. The first four frames are stacked here from the game’s own separate layers. The last two were put together for this page from the same drawings.</p>
+    <ol>
+      <li><div class="room s0" role="img" aria-label="The nursery: a barred window on the left, an iron bed, a door on the right, and a wall of plain yellow scrolling wallpaper."></div>
+        <h3>Plain</h3><p>Chapter 1. Ugly, and quite still. <q>The pattern has no manners.</q></p></li>
+      <li><div class="room s1" role="img" aria-label="The same room. Pairs of round spots in the pattern now stand out as eyes."></div>
+        <h3>Eyes</h3><p>Chapter 2. The round spots pair off. <q>All right. Eyes.</q></p></li>
+      <li><div class="room s2" role="img" aria-label="The same room. Nine heavy upright bars run down the wallpaper."></div>
+        <h3>Bars</h3><p>Chapter 3. As many on the wall as on the window. <q>They come to the same.</q></p></li>
+      <li><div class="room s3" role="img" aria-label="The same room. A large stooping woman stands behind the bars and holds two of them."></div>
+        <h3>A woman</h3><p>Chapter 4. She comes forward when the player stops. <q>There is a woman in it.</q></p></li>
+      <li><div class="room s4" role="img" aria-label="The same room. Many small creeping women crowd the wall behind the bars."></div>
+        <h3>Many women</h3><p>Chapter 5. They get out by daylight. <q>Some nights the whole wall is <s>women</s> busy.</q></p></li>
+      <li><div class="room s5" role="img" aria-label="The same room. The paper hangs in torn strips over bare plaster, and scraps lie on the floor."></div>
+        <h3>Torn</h3><p>Chapter 6. The player pulls it down. <q>I said I did it because it was so ugly.</q></p></li>
+    </ol>
+  </section>
+
+  <section class="made" aria-labelledby="h-made">
+    <h2 id="h-made">How it was made</h2>
+    <dl>
+      <div><dt>The wallpaper</dt><dd>It comes from the cover of the first book edition, published in Boston by Small, Maynard &amp; Company in 1899. The drooping curls and the paired round spots were already in the cover design. The lettering was left out and the pattern repeated to fill a wall.</dd></div>
+      <div><dt>The creeping figure</dt><dd>Her movement follows Eadweard Muybridge’s motion photographs, <cite>Animal Locomotion</cite>, plate 182, published in 1887. The twelve side-view frames were redrawn as one dark figure in a long dress.</dd>
+        <dd class="walk" role="img" aria-label="Six frames of a dark figure in a long dress, creeping on hands and knees."></dd></div>
+      <div><dt>The engine</dt><dd>Plain JavaScript written for this project, with no game engine or framework. The program and the stand-in line drawings were made with the help of Claude, an AI assistant.</dd></div>
+      <div><dt>The rest</dt><dd>Printed pictures and paper textures are in the public domain or free of copyright. Every one is listed in the <a href="credits.html">credits</a>.</dd></div>
+    </dl>
+  </section>
+
+  <!-- Stays hidden until the PROCESS list at the bottom of this file has something in it. -->
+  <section class="process" id="process" aria-labelledby="h-process" hidden>
+    <h2 id="h-process">Drawings and handwriting</h2>
+    <div id="process-photos"></div>
+  </section>
+
+  <section class="note" aria-labelledby="h-note">
+    <h2 id="h-note">Content note</h2>
+    <p>The game is about confinement, mental illness and medical control. A woman is shut in a room, told she is not ill, and slowly loses her hold on what is real. There are sudden loud sounds near the end, and a man falls unconscious.</p>
+  </section>
+
+  <section class="works" aria-labelledby="h-works">
+    <h2 id="h-works">Works cited</h2>
+    <p>Bogost, I. (2007). <cite>Persuasive games: The expressive power of videogames</cite>. MIT Press.</p>
+    <p>Gilman, C. P. (1892, January). The yellow wall-paper. <cite>The New England Magazine, 5</cite>(5), 647–656.</p>
+    <p>Treichler, P. A. (1984). Escaping the sentence: Diagnosis and discourse in “The Yellow Wallpaper.” <cite>Tulsa Studies in Women’s Literature, 3</cite>(1/2), 61–77.</p>
+  </section>
+</main>
+
+<footer class="wall">
+  <div class="tear" aria-hidden="true"></div>
+  <div class="slip"><p><a class="open" href="play/">open the notebook</a></p><p><a href="credits.html">Full credits</a></p></div>
+</footer>
+
+<script>
+/* PROCESS PHOTOS
+   1. Save each photo in site/assets/process/ (JPEG or WebP, about 1600 px wide).
+   2. Add one line per photo between the brackets, like this:
+      { src: 'assets/process/bed-sketch.jpg', alt: 'Pencil sketch of an iron bed', caption: 'First try at the bed' },
+   The section shows itself as soon as the list is not empty. */
+const PROCESS = [
+];
+for (const { src, alt, caption } of PROCESS) {
+  const f = document.createElement('figure'), i = document.createElement('img'), c = document.createElement('figcaption');
+  i.src = src; i.alt = alt; i.loading = 'lazy'; c.textContent = caption || ''; f.append(i, c);
+  document.getElementById('process-photos').append(f); document.getElementById('process').hidden = false;
+}
+</script>
+</body>
+</html>

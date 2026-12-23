@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Must Put This Away</title>
+<meta name="description" content="A playable adaptation of Charlotte Perkins Gilman's The Yellow Wall-Paper (1892).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div id="journal" hidden>
+    <div class="paper" id="page"></div>
+    <div class="paper fill" id="fillA"></div><div class="paper fill" id="fillB"></div>
+    <div id="text"></div>
+    <div id="dots" aria-hidden="true"></div>
+    <button id="corner" aria-label="turn back a page" hidden></button>
+    <div id="cornerTorn" hidden></div>
+    <div id="tick" aria-hidden="true"></div>
+  </div>
+  <img id="oldpage" src="../assets/img/oldpage.webp" alt="" hidden>
+  <canvas id="over" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div id="wallText"></div>
+  <div id="slip" aria-hidden="true"></div>
+  <canvas id="top" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div id="grain"></div>
+  <div id="title" hidden>
+    <div id="plaque"><h1>I Must Put This Away</h1><button id="open">open the notebook</button></div>
+  </div>
+  <button id="mute" aria-label="sound on" aria-pressed="false"></button>
+</div>
+<p id="live" aria-live="polite" class="sr"></p>
+<noscript>This game needs JavaScript.</noscript>
+<script src="engine.js"></script>
+<script src="beats.js"></script>
+</body>
+</html>
