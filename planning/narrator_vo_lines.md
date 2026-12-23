@@ -61,11 +61,11 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c1_002` I put that down first because it is the only thing today that I am sure of.
 
-`c1_003` The house is let for the summer. It is old and much too large, with a hedge round the garden and a wall round the hedge.
+`c1_003` The house is let for the summer. It is old and much too large, with a hedge around the garden and a wall around the hedge.
 
-`c1_004` There are a great many gates. I counted five from the carriage. Every one had a lock on it, and every lock had been oiled.
+`c1_004` There are many great gates. I counted five from the carriage. Every one had a lock on it, and every lock had been oiled.
 
-`c1_005` Nobody has lived here for years, and we got it for next to nothing. I asked John why, and he said lawyers. I said perhaps it was haunted.
+`c1_005` Nobody has lived here for years, and we got it for next to nothing. I asked John why, and he said lawyers. I said perhaps it is haunted.
 
 *(before this: [JOHN-VO: Haunted? At this rent?])*
 
@@ -78,11 +78,11 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c1_008` My brother is a doctor as well. They have talked me over together, and they agree. It is very restful, being agreed about.
 
-`c1_009` What they agree is that nothing is the matter. I have a nervous weakness, and it will pass off if I do not poke at it.
+`c1_009` What they agree is, nothing is the matter. I have a nervous weakness, and it will pass off if I do not poke at it.
 
 `c1_010` For this nothing I am given a tonic at eight, a powder at eleven, a walk at two if the wind is mild, and a glass of something brown at bedtime.
 
-`c1_011` And rest. Rest goes in between, like the straw round china.
+`c1_011` And rest. Rest goes in between, like the straw around china.
 
 `c1_012` I am not to work. By work they mean writing. Nobody says the word. They say "work" and look at my hands.
 
@@ -100,15 +100,15 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c1_016` I asked for the little room downstairs. It has a door to the garden, and roses that come right up to the glass.
 
-`c1_017` He said it would not hold a second bed, and where would he sleep if I needed him? So we are at the top of the house, where the air is.
+`c1_017` He said it would not hold the second bed, and where would he sleep if I needed him? So we are at the top of the house, where the air is.
 
-`c1_018` It was a nursery. It is a fine big room with light on every side, and I mean to be fair to it.
+`c1_018` It was a nursery. It is a big fine room with light on every side, and I mean to be fair to it.
 
 `c1_019` There are bars on the windows. That will have been for the children, so they should not fall.
 
 `c1_020` There are iron rings in the wall. I expect that was for the children too.
 
-`c1_021` The bed is nailed to the floor. I tried to shift it into the sun, and could not, and got down to see why. Four brackets. Eight nails.
+`c1_021` The bed is nailed to the floor. I tried to shift it to the sun, and could not, and got down to see why. Four brackets. Eight nails.
 
 `c1_022` I cannot think what the children did, to need that.  
    ↳ *SLOW: speak more slowly than normal (a little slower).*
@@ -124,7 +124,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c1_026` I followed one from the door to see where it would end. I lost it behind the bedpost. Twice.
 
-`c1_027` Somebody has torn it away in patches round the bed, as high as an arm would go. Whoever it was, I should like to shake her hand.
+`c1_027` Somebody has torn it away in patches around the bed, as high as an arm would go. Whoever it is, I should like to shake her hand.
 
 `c1_028` There is nothing behind it but plaster. I looked.
 
@@ -145,7 +145,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 *(before this: [JOHN-VO: Are you resting, dear?])*
 
-`c1_032` I said that I was.
+`c1_032` I said I was.
 
 `c1_033` It is evening now. He sat with me an hour and read aloud, and I have lost the end of my sentence.
 
@@ -167,7 +167,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c2_002` I must manage this differently. Jennie turns things over when she dusts.
 
-`c2_003` Jennie is John's sister. She keeps house for us, and she keeps it beautifully, and I think she would find me easier if I came with a lid.
+`c2_003` Jennie is John's sister. She keeps house for us, and she keeps it beautifully, and I think she would find me easier if I came with the lid.
 
 `c2_004` So from today I shall tear out each page as I finish it, and put it where nobody tidies.
 
@@ -185,7 +185,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c2_008` John is out all day with his patients, and some nights too, when it is serious. I am not serious. He tells people so at dinner.
 
-`c2_009` The baby is downstairs with Mary. He is a fat, contented little person, and I cannot hold him ten minutes before my hands start.
+`c2_009` The baby is downstairs with Mary. He is a fat, content little person, and I cannot hold him ten minutes before my hands start.
 
 `c2_010` I hear him through the floor. He laughs at about four o'clock. I do not know what at.
 
@@ -194,7 +194,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 **Beat 2.3**
 
-`c2_012` I asked John again about the wallpaper. I was careful. I said that it was ugly, and I did not say anything else about it.
+`c2_012` I asked John again about the wallpaper. I was careful. I said it was ugly, and I did not say anything else about it.
 
 `c2_013` He had half meant to have it changed. Then he considered it as a doctor.
 
@@ -205,7 +205,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c2_015` He kissed the top of my head. He says giving in to a fancy is like feeding a stray.
 
-`c2_016` It is his patience I cannot get round. If he shouted, I should have something to put in here.
+`c2_016` It is his patience I cannot get around. If he shouted, I should have something to put in here.
 
 
 **Beat 2.4**
@@ -232,7 +232,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 *(before this: [SFX: footsteps on the stairs, a little quicker than before])*
 
-`c2_025` From the window I can see the lane, and most of the garden. There are people in it sometimes, under the vines. John asked me to describe them, and I said that they were all  
+`c2_025` From the window I can see the lane, and most of the garden. There are people in it sometimes, under the vines. John asked me to describe them, and I said they were all  
    ↳ *INTERRUPTED: stop on the last word as if John walked in. Do not finish the thought, do not drop your voice.*
 
 
@@ -242,7 +242,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c2_026` I do not remember agreeing. I have gone over it, and I think what happened is that he said it, and I was tired.
 
-`c2_027` He did not take the notebook. He put it in the drawer, and put my hand on the drawer, and told me that he trusted me.
+`c2_027` He did not take the notebook. He put it in the drawer, and put my hands on the drawer, and told me that he trusted me.
 
 
 **Beat 2.7**
@@ -254,7 +254,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 *(before this: [SFX: a woman humming on the stairs, and a tray with one loose cup])*
 
-`c2_030` That is Jennie. She has a soft step, but she hums. I like her. I do like her. She thinks it was the pencil that made me ill.
+`c2_030` That is Jennie. She has a soft step, but she hums. I like her. I do like her. She thinks it was a pencil that made me ill.
 
 
 ---

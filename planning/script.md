@@ -41,11 +41,11 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > I put that down first because it is the only thing today that I am sure of.
 
-> The house is let for the summer. It is old and much too large, with a hedge round the garden and a wall round the hedge.
+> The house is let for the summer. It is old and much too large, with a hedge around the garden and a wall around the hedge.
 
-> There are a great many gates. I counted five from the carriage. Every one had a lock on it, and every lock had been oiled.
+> There are many great gates. I counted five from the carriage. Every one had a lock on it, and every lock had been oiled.
 
-> Nobody has lived here for years, and we got it for next to nothing. I asked John why, and he said lawyers. I said perhaps it was haunted.
+> Nobody has lived here for years, and we got it for next to nothing. I asked John why, and he said lawyers. I said perhaps it is haunted.
 
 [JOHN-VO: Haunted? At this rent?]
 
@@ -57,11 +57,11 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > My brother is a doctor as well. They have talked me over together, and they agree. It is very restful, being agreed about.
 
-> What they agree is that nothing is the matter. I have a nervous weakness, and it will pass off if I do not poke at it.
+> What they agree is, nothing is the matter. I have a nervous weakness, and it will pass off if I do not poke at it.
 
 > For this nothing I am given a tonic at eight, a powder at eleven, a walk at two if the wind is mild, and a glass of something brown at bedtime.
 
-> And rest. Rest goes in between, like the straw round china.
+> And rest. Rest goes in between, like the straw around china.
 
 > I am not to work. By work they mean writing. Nobody says the word. They say "work" and look at my hands.
 
@@ -77,15 +77,15 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > I asked for the little room downstairs. It has a door to the garden, and roses that come right up to the glass.
 
-> He said it would not hold a second bed, and where would he sleep if I needed him? So we are at the top of the house, where the air is.
+> He said it would not hold the second bed, and where would he sleep if I needed him? So we are at the top of the house, where the air is.
 
-> It was a nursery. It is a fine big room with light on every side, and I mean to be fair to it.
+> It was a nursery. It is a big fine room with light on every side, and I mean to be fair to it.
 
 > There are bars on the windows. That will have been for the children, so they should not fall.
 
 > There are iron rings in the wall. I expect that was for the children too.
 
-> The bed is nailed to the floor. I tried to shift it into the sun, and could not, and got down to see why. Four brackets. Eight nails.
+> The bed is nailed to the floor. I tried to shift it to the sun, and could not, and got down to see why. Four brackets. Eight nails.
 
 > {slow=16}I cannot think what the children did, to need that.
 
@@ -99,7 +99,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > I followed one from the door to see where it would end. I lost it behind the bedpost. Twice.
 
-> Somebody has torn it away in patches round the bed, as high as an arm would go. Whoever it was, I should like to shake her hand.
+> Somebody has torn it away in patches around the bed, as high as an arm would go. Whoever it is, I should like to shake her hand.
 
 > There is nothing behind it but plaster. I looked.
 
@@ -119,7 +119,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 ### 1.7 After
 
-> I said that I was.
+> I said I was.
 
 > It is evening now. He sat with me an hour and read aloud, and I have lost the end of my sentence.
 
@@ -137,7 +137,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > I must manage this differently. Jennie turns things over when she dusts.
 
-> Jennie is John's sister. She keeps house for us, and she keeps it beautifully, and I think she would find me easier if I came with a lid.
+> Jennie is John's sister. She keeps house for us, and she keeps it beautifully, and I think she would find me easier if I came with the lid.
 
 > So from today I shall tear out each page as I finish it, and put it where nobody tidies.
 
@@ -153,7 +153,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > John is out all day with his patients, and some nights too, when it is serious. I am not serious. He tells people so at dinner.
 
-> The baby is downstairs with Mary. He is a fat, contented little person, and I cannot hold him ten minutes before my hands start.
+> The baby is downstairs with Mary. He is a fat, content little person, and I cannot hold him ten minutes before my hands start.
 
 > I hear him through the floor. He laughs at about four o'clock. I do not know what at.
 
@@ -161,7 +161,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 ### 2.3 Asking
 
-> I asked John again about the wallpaper. I was careful. I said that it was ugly, and I did not say anything else about it.
+> I asked John again about the wallpaper. I was careful. I said it was ugly, and I did not say anything else about it.
 
 > He had half meant to have it changed. Then he considered it as a doctor.
 
@@ -171,7 +171,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > He kissed the top of my head. He says giving in to a fancy is like feeding a stray.
 
-> It is his patience I cannot get round. If he shouted, I should have something to put in here.
+> It is his patience I cannot get around. If he shouted, I should have something to put in here.
 
 ### 2.4 Pairs
 
@@ -195,7 +195,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 [SFX: footsteps on the stairs, a little quicker than before]
 
-> From the window I can see the lane, and most of the garden. There are people in it sometimes, under the vines. John asked me to describe them, and I said that they were all{cut}
+> From the window I can see the lane, and most of the garden. There are people in it sometimes, under the vines. John asked me to describe them, and I said they were all{cut}
 
 [SFX: door handle, then the scrape of paper pulled across wood]
 
@@ -207,7 +207,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > I do not remember agreeing. I have gone over it, and I think what happened is that he said it, and I was tired.
 
-> He did not take the notebook. He put it in the drawer, and put my hand on the drawer, and told me that he trusted me.
+> He did not take the notebook. He put it in the drawer, and put my hands on the drawer, and told me that he trusted me.
 
 ### 2.7 The second pattern
 
@@ -217,7 +217,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 [SFX: a woman humming on the stairs, and a tray with one loose cup]
 
-> That is Jennie. She has a soft step, but she hums. I like her. I do like her. She thinks it was the pencil that made me ill.
+> That is Jennie. She has a soft step, but she hums. I like her. I do like her. She thinks it was a pencil that made me ill.
 
 ---
 
@@ -641,7 +641,7 @@ These carry the most of *my* taste, so they are where a reader would most notice
 
 1. **1.2, "I have never been in this room before."** The most important line in the game, because it is the one that changes on replay. If you reword it, keep it first, keep it short, and reword the replay version with it.
 2. **1.2, "You could not call it unkind. I have tried."** This sets how funny she is allowed to be. If your narrator is less wry, change this first and the rest will follow.
-3. **2.1, "easier if I came with a lid."** A modern-sounding joke. Swap it if it breaks the period for you.
+3. **2.1, "easier if I came with the lid."** A modern-sounding joke. Swap it if it breaks the period for you.
 4. **2.6, the drawer.** "Put my hand on the drawer, and told me that he trusted me" is the script's clearest picture of control that looks like care. Your abstract says this is why the story matters to you, so this is the best place for a detail of your own.
 5. **3.3, "imagine John with a whole building."** Funny, and possibly too neat.
 6. **4.5, "It is doing somebody good."** States the rest-feeds-the-pattern idea outright. Cut it if playtesters already understood it from the screen.
