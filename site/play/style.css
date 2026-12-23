@@ -49,6 +49,16 @@ button:focus { outline: none; } button:focus-visible { outline: 3px dashed var(-
 #title { position: absolute; inset: 0; }
 #plaque { position: absolute; left: 410px; top: 270px; width: 1100px; height: 520px; background: url(../assets/img/plaque.webp) center/100% 100%; text-align: center; color: var(--ink); }
 #plaque h1 { font: 400 96px/98px Print, serif; margin: 118px auto 22px; width: 640px; letter-spacing: -.5px; }
-#open { font: 400 54px/64px Hand, cursive; padding: 6px 22px; border-bottom: 3px solid transparent; }
-#open:hover { border-color: var(--ink); }
+#open { font: 700 56px/64px Hand, cursive; padding: 2px 6px 0; border-bottom: 4px solid var(--ink); }
+#open:hover, #title:hover #open { background: rgba(200, 170, 40, .35); }
+#how { position: absolute; left: 50%; top: 822px; transform: translateX(-50%); margin: 0; padding: 12px 34px 14px; white-space: nowrap; font: 400 36px/44px Print, serif; color: var(--ink); background: var(--paper); }
+#helpBtn { position: absolute; right: 122px; top: 28px; width: 68px; height: 68px; font: 400 50px/64px Print, serif; color: var(--ink); background: var(--paper); clip-path: polygon(0 3%, 34% 0, 70% 3%, 100% 0, 98% 40%, 100% 97%, 62% 100%, 30% 97%, 2% 100%, 3% 55%); }
+#helpBtn:hover { background: #F6EFDC; } #stage.taken #helpBtn { opacity: .3; } #stage.taken #helpBtn:hover, #stage.taken #helpBtn:focus-visible { opacity: 1; }
+#hint { position: absolute; left: 1582px; bottom: 40px; width: 316px; margin: 0; padding: 14px 20px 16px; font: 400 34px/40px Print, serif; color: var(--paper); background: var(--ink); opacity: 0; visibility: hidden; transition: opacity .35s ease-out, visibility 0s .35s; pointer-events: none; }
+#hint.on { opacity: 1; visibility: visible; transition: opacity .35s ease-out; }
+#help { position: absolute; left: 410px; top: 120px; width: 1100px; padding: 46px 70px 44px; color: var(--ink); background: var(--paper); box-shadow: 0 0 0 2000px rgba(30, 26, 21, .55); }
+#stage.helping, #stage.helping * { cursor: url(../assets/img/cursor.png) 4 44, crosshair; }
+#help h2 { margin: 0 0 26px; font: 400 66px/70px Print, serif; }
+#help dl { display: grid; grid-template-columns: 250px 1fr; gap: 18px 24px; margin: 0 0 34px; font: 400 36px/44px Print, serif; } #help dt { font-style: italic; } #help dd { margin: 0; }
+#helpClose { font: 400 48px/58px Hand, cursive; border-bottom: 3px solid transparent; } #helpClose:hover { border-color: var(--ink); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

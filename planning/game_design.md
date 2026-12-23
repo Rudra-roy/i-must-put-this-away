@@ -43,7 +43,7 @@ It is a film skill, not a game skill, so I took only the parts that carry over t
 - Clock: *reads* (the player's reading pace) with sound accents. No music grid, so no beat-matched animation.
 - Continuity: *one shape, never cut.* There are no scene changes. Chapters change by wallpaper stage and by time-of-day palette shifts on the same room.
 - Register: *handmade/playful register applied to a dark subject.* 12 fps "animation on twos" for anything drawn (line boil on the wallpaper and silhouette), smooth 60 fps for UI motion, paper grain overlay. The contrast between jittery drawn things and smooth interface is deliberate: the interface is "supposed" to be calm, and gets drawn on.
-- Text policy: *in-world text only.* The journal is the text. No explanatory UI text, no tutorial.
+- Text policy: *in-world text only.* The journal is the text. No tutorial scene. *REVISED 23 Dec 2026, the student's decision:* short printed hints appear when the player needs them, and a "?" button opens a How to play card (`hint`, `hintClick`, `early`, `help` in `engine.js`; checked by `tools/hinttest.py`).
 
 **Benchmark (DECISION):** two references from outside the visual-novel canon.
 1. Lotte Reiniger's cut-out silhouette films. Take: hard-edged silhouettes with jointed-paper movement, which suits John (hand, coat, shadow) and the creeping narrator. Do not take: fairy-tale ornament.

@@ -75,7 +75,7 @@
       <div><dt>The wallpaper</dt><dd>It comes from the cover of the first book edition, published in Boston by Small, Maynard &amp; Company in 1899. The drooping curls and the paired round spots were already in the cover design. The lettering was left out and the pattern repeated to fill a wall.</dd></div>
       <div><dt>The creeping figure</dt><dd>Her movement follows Eadweard Muybridge’s motion photographs, <cite>Animal Locomotion</cite>, plate 182, published in 1887. The twelve side-view frames were redrawn as one dark figure in a long dress.</dd>
         <dd class="walk" role="img" aria-label="Six frames of a dark figure in a long dress, creeping on hands and knees."></dd></div>
-      <div><dt>The engine</dt><dd>Plain JavaScript written for this project, with no game engine or framework. The program and the stand-in line drawings were made with the help of Claude, an AI assistant.</dd></div>
+      <div><dt>The engine</dt><dd>Plain JavaScript written for this project, with no game engine or framework. The program and the line drawings of the room and the wallpaper were made with the help of Claude, an AI assistant. The two hands, John’s shadow and shoes, the key, the bell and the marks in the notebook were drawn by hand.</dd></div>
       <div><dt>The rest</dt><dd>Printed pictures and paper textures are in the public domain or free of copyright. Every one is listed in the <a href="credits.html">credits</a>.</dd></div>
     </dl>
   </section>
@@ -111,6 +111,11 @@
       { src: 'assets/process/bed-sketch.jpg', alt: 'Pencil sketch of an iron bed', caption: 'First try at the bed' },
    The section shows itself as soon as the list is not empty. */
 const PROCESS = [
+  { src: 'assets/process/woman_hand.webp', alt: 'Pen drawing of an open hand with a bracelet and a frayed sleeve', caption: 'The hand behind the wallpaper' },
+  { src: 'assets/process/john_shadow.webp', alt: 'Pencil silhouette of a man in a long coat', caption: 'John’s shadow, shaded in pencil inside a printed outline' },
+  { src: 'assets/process/john_hand.webp', alt: 'Pen drawing of a hand reaching left from a dark cuff', caption: 'John’s hand, which takes the notebook' },
+  { src: 'assets/process/shapes.webp', alt: 'Pen drawings of a key, two bells, one crossed out, and two shoes', caption: 'The key, the sound button and John’s shoes, drawn over pale guide lines' },
+  { src: 'assets/process/scribbles.webp', alt: 'A page of ticks, crossed-out words and ink dots', caption: 'Ticks, crossings-out and dots for her notebook' },
 ];
 for (const { src, alt, caption } of PROCESS) {
   const f = document.createElement('figure'), i = document.createElement('img'), c = document.createElement('figcaption');

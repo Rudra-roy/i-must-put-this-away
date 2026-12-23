@@ -236,13 +236,30 @@ async function speak(id, o = {}) { voice?.stop(140); voice = null; if (!A.vo[id]
 /* ---------- hands: clicks and keys ---------- */
 const In = { waiters: [], lastInput: 0, block: true };
 function press(e) {
-  In.lastInput = now(); if (e && e.target.closest?.('#mute,#corner,#open')) return;
+  if (e?.target.closest?.('#mute,#corner,#open,#help,#helpBtn')) { In.lastInput = now(); return; } if (!$('help').hidden) return help(false);
+  In.lastInput = now(); early();
   if (In.onpress) return In.onpress(e); if (In.block) return; const w = In.waiters; In.waiters = []; w.forEach(f => f('click'));
 }
 stage.addEventListener('pointerdown', press);
-addEventListener('keydown', e => { if (e.repeat) return; if (e.key === 'm') $('mute').click(); else if (e.key === 'ArrowLeft') { if (!$('corner').hidden) turnBack(); } else if ([' ', 'Enter', 'ArrowRight'].includes(e.key)) { if (document.activeElement?.tagName === 'BUTTON' && e.key !== 'ArrowRight') return; e.preventDefault(); press(e); } });
+addEventListener('keydown', e => { if (e.repeat) return; if (e.key === 'h' || e.key === '?') return help($('help').hidden); if (e.key === 'Escape') return help(false); if (e.key === 'm') $('mute').click(); else if (e.key === 'ArrowLeft') { if (!$('corner').hidden) turnBack(); } else if ([' ', 'Enter', 'ArrowRight'].includes(e.key)) { if (document.activeElement?.tagName === 'BUTTON' && e.key !== 'ArrowRight') return; e.preventDefault(); press(e); } });
 const click = () => { In.block = false; return Promise.race([new Promise(r => In.waiters.push(r)), ...(AUTO ? [wait(Math.max(+Q.get('auto') || 900, A.voiceEnd - now() + 500)).then(() => 'auto')] : [])]); };
 $('mute').onclick = () => { A.muted = !A.muted; $('mute').classList.toggle('off', A.muted); $('mute').setAttribute('aria-pressed', A.muted); $('mute').setAttribute('aria-label', A.muted ? 'sound off' : 'sound on'); if (A.ctx) A.master.gain.setTargetAtTime(A.muted ? 0 : 1, A.ctx.currentTime, .03); };
+
+/* ---------- hints: shown when they are needed, gone with the next click ---------- */
+const Hint = { t: 0, off: 0, told: {}, n: 0, tries: 0 };
+function hint(text, ms = 9000) { clearTimeout(Hint.off); $('hint').textContent = text; $('hint').classList.add('on'); Hint.off = setTimeout(hintOff, ms / SPEED); }
+function hintOff() { clearTimeout(Hint.t); clearTimeout(Hint.off); $('hint').classList.remove('on'); }
+function hintOnce(key, text, ms) { if (Hint.told[key]) return; Hint.told[key] = 1; hint(text, ms); }
+function hintClick() { // the game is waiting for the player
+  clearTimeout(Hint.t); Hint.tries = 0; const first = Hint.n++ < 3, back = !first && !$('corner').hidden && J.hist.length > 3 && !Hint.told.back, later = (ms, f) => { Hint.t = setTimeout(f, ms / SPEED); }, idle = ms => later(ms, () => hint('Click anywhere to go on.', 60000));
+  if (first) later(700, () => hint('Click anywhere to go on.', 60000)); else if (back) later(900, () => hintOnce('back', 'Click the folded corner to read back.'));
+  else later(2500, () => { if (G.creep && !Hint.told['still' + chapter]) { hintOnce('still' + chapter, 'Click to go on. Or keep still, and watch the wall.', 8000); idle(24000); } else idle(G.creep ? 24000 : 6500); });
+}
+function early() { // a click while there is nothing to click
+  if (In.waiters.length || In.onpress || !$('title').hidden) return; if (++Hint.tries < 2) return; if (!J.up && !stage.classList.contains('taken')) hintOnce('gone' + chapter, Hint.n ? 'The notebook is gone. Wait.' : 'Wait a moment.', 4000); else if (J.up && !J.hurry) hintOnce('hurry', 'She cannot be hurried. Wait for the tick.', 5000);
+}
+function help(on) { const h = $('help'); if (h.hidden !== on) return; h.hidden = !on; $('helpBtn').setAttribute('aria-expanded', on); if (on) { hintOff(); stage.classList.add('helping'); $('helpClose').focus(); } else { stage.classList.remove('helping'); document.activeElement?.blur(); Hint.shut = now(); if (In.tickAt) hintClick(); } }
+$('helpBtn').onclick = () => { help($('help').hidden); }; $('helpClose').onclick = () => help(false);
 
 /* ---------- the journal ---------- */
 const J = { el: $('journal'), x: 0, y: 460, r: 0, hist: [], at: 0, fill: 0, hurry: true, up: false };
@@ -255,7 +272,7 @@ async function sink() { tickOff(); await to(J, { y: 40 }, 180, 'out'); await to(
 function setFill(n, ms = 2400) { const [a, b] = J.fill % 2 ? [$('fillB'), $('fillA')] : [$('fillA'), $('fillB')]; J.fill++; a.style.backgroundImage = `url(${IMG}page_fill_${n}.webp)`; const o = { v: 0 }; const p = to(o, { v: 1 }, ms, 'lin'); const iv = setInterval(() => { a.style.opacity = o.v; b.style.opacity = Math.min(+b.style.opacity || 0, 1); if (o.v >= 1) { clearInterval(iv); b.style.opacity = 0; } }, 60);
   const m = [[96, 1010], [96, 1010], [110, 990], [196, 812], [200, 800], [222, 756]][n], t = $('text'); t.style.left = m[0] + 'px'; t.style.width = m[1] + 'px'; t.style.top = [26, 26, 32, 36, 36, 58][n] + 'px'; $('tick').style.right = (1200 - m[0] - m[1] - 6) + 'px'; t.classList.toggle('narrow', n > 2); return p; }
 const clearText = () => { $('text').textContent = ''; };
-let nTick = 0; const tickOn = () => { const t = $('tick'); t.style.backgroundImage = `url(${IMG}tick_${1 + nTick++ % 3}.webp)`; t.classList.add('on'); In.tickAt = now(); G.creep = G.creepOn; }, tickOff = () => { $('tick').classList.remove('on'); In.tickAt = 0; };
+let nTick = 0; const tickOn = () => { const t = $('tick'); t.style.backgroundImage = `url(${IMG}tick_${1 + nTick++ % 3}.webp)`; t.classList.add('on'); In.tickAt = now(); G.creep = G.creepOn; hintClick(); }, tickOff = () => { hintOff(); $('tick').classList.remove('on'); In.tickAt = 0; };
 let nStrike = 0;
 function layText(el, tk) { // whole line laid out invisibly first, so words never jump as they are written
   el.textContent = ''; const out = [];

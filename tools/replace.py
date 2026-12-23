@@ -4,6 +4,7 @@
   python3 tools/replace.py my_painting.jpg wp_base_a --whole    a picture that fills the whole frame, colours kept
   python3 tools/replace.py photo.jpg bed                   names on the pale tracing pages (bed, washstand, room, wp_fig_*, creep_1, creep_2) are put in exactly the right place
   python3 tools/replace.py --sheet photo.jpg 2             a photo of one of the five easy sheets (planning/draw_simple.pdf): every box on it goes to its own place
+  python3 tools/replace.py --sheet photo.jpg 3 --turn 90 --as woman_hand --spin -90    the photo lies on its side; the page holds another picture; that picture must be turned
   python3 tools/replace.py --undo john_hand                bring the stand-in back
 A phone photo is fine: uneven light is evened out. The stand-in is kept in assets_src/standins/."""
 import sys, os, shutil, json, numpy as np
@@ -11,17 +12,16 @@ from PIL import Image, ImageOps
 from scipy import ndimage as nd
 import cv2
 IMG, OLD = 'site/assets/img/', 'assets_src/standins/'; INK, PAPER = (30, 26, 21), (232, 223, 200)
-def cut(path, size, solid=True, place=False, right=False, lit=False): # place: the box is kept whole, so the strokes stay where they were drawn
+def cut(path, size, solid=True):
     g = np.asarray(ImageOps.exif_transpose(Image.open(path)).convert('L'), float); k = max(1, max(g.shape) // 2400); g = g[::k, ::k] if k > 1 else g
-    bg = 250 if lit else nd.gaussian_filter(nd.maximum_filter(g, 25), 40); v = g / np.maximum(bg, 1)               # flatten the light
+    bg = nd.gaussian_filter(nd.maximum_filter(g, 25), 40); v = g / np.maximum(bg, 1)               # flatten the light
     ink = np.clip((.80 - v) / .38, 0, 1); core = ink > .5; lab, n = nd.label(nd.binary_dilation(core, iterations=3)); keep = np.zeros_like(core)
     for i, a in enumerate(nd.sum(core, lab, range(1, n + 1)) if n else []): keep |= (lab == i + 1) if a > core.size * 2e-5 else False   # drop dust
     if not keep.any(): raise SystemExit('No drawing found on that page. Is it dark ink on light paper?')
     ink = ink * keep; body = nd.binary_fill_holes(core & keep) if solid else np.zeros_like(core); soft = nd.gaussian_filter(body.astype(float), .8)
     a = np.maximum(ink, soft); rgb = np.stack([PAPER[c] * (1 - ink) + INK[c] * ink for c in range(3)], -1); im = Image.fromarray(np.dstack([rgb, a * 255]).clip(0, 255).astype(np.uint8), 'RGBA')
-    if place: return im.resize(size, Image.LANCZOS)
     y, x = np.where(keep); im = im.crop((x.min(), y.min(), x.max() + 1, y.max() + 1)); im = ImageOps.contain(im, size, Image.LANCZOS)
-    o = Image.new('RGBA', size, (0, 0, 0, 0)); o.paste(im, ((size[0] - im.width) // (1 if right else 2), size[1] - im.height)); return o     # stands on the bottom edge
+    o = Image.new('RGBA', size, (0, 0, 0, 0)); o.paste(im, ((size[0] - im.width) // 2, size[1] - im.height)); return o     # stands on the bottom edge
 def squares(v): # the four black corner squares of a tracing page, in reading order
     lab, n = nd.label(v < .55); H, W = v.shape; C = []
     for i, sl in enumerate(nd.find_objects(lab)):
@@ -60,18 +60,42 @@ def even(f): # the light is read from the blank paper of the whole sheet, so a b
     yy, xx = np.mgrid[0:f.shape[0]:12, 0:f.shape[1]:12]; B = lambda y, x: np.stack([np.ones_like(x), x, y, x * x, y * y, x * y], -1); z = f[::12, ::12].ravel(); X = B(yy.ravel() / f.shape[0], xx.ravel() / f.shape[1]); ok = z > .75 * np.percentile(z, 90) * .75
     for _ in range(6): c = np.linalg.lstsq(X[ok], z[ok], rcond=None)[0]; ok = z > .93 * (X @ c)
     y, x = np.mgrid[0:f.shape[0], 0:f.shape[1]].astype(np.float32); return f / np.maximum(B(y / f.shape[0], x / f.shape[1]) @ c.astype(np.float32), 1) * 250
-def sheet(path, n):
-    T = json.load(open('planning/simple_sheets.json'))[n]; k = 4; w, h = (v * k for v in T['size']); g = np.asarray(ImageOps.exif_transpose(Image.open(path)).convert('RGB'), np.float32).max(2); q = max(1, max(g.shape) / 2600); s = cv2.resize(g, None, fx=1 / q, fy=1 / q, interpolation=cv2.INTER_AREA)
-    v = s / np.maximum(nd.gaussian_filter(nd.maximum_filter(s, 41), 40), 1); f = cv2.warpPerspective(g, cv2.getPerspectiveTransform(squares(v) * q, np.float32([(0, 0), (w, 0), (0, h), (w, h)])), (w, h), flags=cv2.INTER_AREA, borderValue=255); f = even(f); os.makedirs(OLD, exist_ok=True); os.makedirs('build', exist_ok=True)
+GROW = {'woman_hand': (260, 416, 0, 400)}   # her drawn arm is longer than the stand-in's: a taller picture, with the fingertips where they were (width, height, top, drawing height)
+def tidy(core, name): # specks away from the drawing go; what lies inside or beside it stays
+    lab, n = nd.label(nd.binary_dilation(core, iterations=6)); a = nd.sum(core, lab, range(1, n + 1))
+    if name[:3] == 'dot': return lab == 1 + int(np.argmax(a))
+    big = np.isin(lab, 1 + np.flatnonzero(a > .25 * a.max())); near = nd.binary_dilation(nd.binary_fill_holes(big), iterations=25); return np.isin(lab, np.unique(lab[near & (lab > 0)]))
+def inside(core, gap): # everything the outside cannot reach, even through a small gap in the outline
+    pad = np.pad(core, gap + 2); D = nd.distance_transform_edt(~pad) > gap; lab, _ = nd.label(D); out = lab == lab[0, 0]; out = nd.distance_transform_edt(~out) <= gap + 1; return (~out | pad)[gap + 2:-gap - 2, gap + 2:-gap - 2]
+def drawn(f, name, mode, spin): # one box of a real sheet -> the picture, as big as the stand-in and in its place
+    v = np.rot90(f, spin // 90 % 4) / 250; thin = {'str': 7, 'tic': 7, 'sou': 5}.get(name[:3]); v = nd.minimum_filter(v, thin) if thin else v; ink = np.clip(((.90 if name == 'john_shadow' else .74) - v) / .34, 0, 1)   # thin pen lines are made a little thicker, or they vanish at game size
+    if (ink > .5).sum() < 40: return None
+    keep = tidy(ink > .5, name) if mode != 'place' or name[:3] == 'dot' else nd.binary_dilation(ink > .3, iterations=2); ink = ink * nd.binary_dilation(keep, iterations=3); core = ink > .3
+    body = inside(core, 12 if name in ('john_hand', 'john_shadow') else 4) if mode == 'fill' or name == 'key' else np.zeros_like(core)
+    if name == 'key': lab, n = nd.label(body & ~core); sl = nd.find_objects(lab); y0 = np.where(core)[0].min(); H = np.ptp(np.where(core)[0]); hole = [k + 1 for k in range(n) if sl[k][0].stop < y0 + .4 * H and sl[k][0].stop - sl[k][0].start > .1 * H]; body &= ~np.isin(lab, hole)   # one can look through the ring
+    if name == 'john_shadow': ink = (.72 + .28 * ink) * body                                       # a shadow: dark all over, with the pencil still in it
+    a = np.maximum(ink, nd.gaussian_filter(body.astype(float), 1)); rgb = np.stack([PAPER[c] * (1 - ink) + INK[c] * ink for c in range(3)], -1); im = Image.fromarray(np.dstack([rgb, a * 255]).clip(0, 255).astype(np.uint8), 'RGBA'); old = Image.open(OLD + name + '.webp').convert('RGBA'); size = old.size
+    if name[:3] == 'dot': y, x = nd.center_of_mass(keep); h = 56; return im.crop((round(x) - h, round(y) - h, round(x) + h, round(y) + h)).resize(size, Image.LANCZOS)
+    if mode == 'place': return im.resize(size, Image.LANCZOS)
+    x0, y0, x1, y1 = old.getchannel('A').point(lambda q: 255 * (q > 90)).getbbox(); im = im.crop(Image.fromarray((a > .2).astype(np.uint8) * 255).getbbox())
+    if name in GROW: W, H, t, h = GROW[name]; im = ImageOps.contain(im, (W, h), Image.LANCZOS); o = Image.new('RGBA', (W, H), (0, 0, 0, 0)); o.paste(im, ((x0 + x1 - im.width) // 2, t + y0)); return o
+    if name[:4] == 'tick': x0, y0, x1, y1 = 7, 6, 57, 56
+    if name[:5] == 'sound': x0, y0, x1, y1 = 10, 8, size[0] - 10, size[1] - 8
+    if name == 'john_shoes': x0, x1 = 6, size[0] - 6
+    im = ImageOps.contain(im, (x1 - x0, y1 - y0), Image.LANCZOS); o = Image.new('RGBA', size, (0, 0, 0, 0)); o.paste(im, (x1 - im.width if name == 'john_hand' else (x0 + x1 - im.width) // 2, y1 - im.height if name in ('john_shoes', 'john_shadow') else (y0 + y1 - im.height) // 2))
+    if name[:5] == 'sound': b = Image.new('RGBA', size, PAPER + (0,)); b.putalpha(old.getchannel('A')); b.alpha_composite(o); return b     # the bell sits on its scrap of paper
+    return o
+def sheet(path, n, turn=0, named=None, spin=0):
+    T = json.load(open('planning/simple_sheets.json'))[n]; k = 4; w, h = (v * k for v in T['size']); g = np.asarray(ImageOps.exif_transpose(Image.open(path)).convert('RGB').rotate(turn, expand=True), np.float32).max(2); q = max(1, max(g.shape) / 2600); s = cv2.resize(g, None, fx=1 / q, fy=1 / q, interpolation=cv2.INTER_AREA)
+    v = s / np.maximum(nd.gaussian_filter(nd.maximum_filter(s, 41), 40), 1); f = cv2.warpPerspective(g, cv2.getPerspectiveTransform(squares(v) * q, np.float32([(0, 0), (w, 0), (0, h), (w, h)])), (w, h), flags=cv2.INTER_CUBIC if max(g.shape) < w else cv2.INTER_AREA, borderValue=255); f = even(f); os.makedirs(OLD, exist_ok=True)
     for b in T['boxes']:
-        x, y, bw, bh = (round(v * k) for v in b['at']); e = 3 * k; name = b['name']; dst = IMG + name + '.webp'; Image.fromarray(f[y + e:y + bh - e, x + e:x + bw - e].clip(0, 255).astype(np.uint8)).save('build/box.png')
-        os.path.exists(OLD + name + '.webp') or shutil.copy(dst, OLD); size = Image.open(dst).size
-        try: im = cut('build/box.png', size, b['mode'] == 'fill', b['mode'] == 'place', name == 'john_hand', True)
-        except SystemExit: print('empty box, picture kept:', name); continue
-        if name.startswith('sound_'): old = Image.open(OLD + name + '.webp').convert('RGBA'); p = Image.new('RGBA', size, PAPER + (0,)); p.putalpha(old.getchannel('A')); s2 = im.resize((round(size[0] * .8), round(size[1] * .8)), Image.LANCZOS); p.alpha_composite(s2, (size[0] // 10, size[1] // 10)); im = p     # the bell sits on its scrap of paper
-        im.save(dst, quality=90, method=5); print('replaced', name)
+        x, y, bw, bh = (round(v * k) for v in b['at']); name = named or b['name']; e = -10 * k if name[:4] == 'tick' else 3 * k; dst = IMG + name + '.webp'   # a tick may run a little over its box
+        os.path.exists(OLD + name + '.webp') or shutil.copy(dst, OLD); im = drawn(f[max(0, y + e):y + bh - e, max(0, x + e):x + bw - e], name, b['mode'], spin)
+        if im is None: print('empty box, picture kept:', name); continue
+        im.save(dst, quality=92, method=5); print('replaced', name, im.size)
 def main(a):
-    if a and a[0] == '--sheet': return sheet(a[1], a[2])
+    opt = lambda k, d: a[a.index(k) + 1] if k in a else d
+    if a and a[0] == '--sheet': return sheet(a[1], a[2], int(opt('--turn', 0)), opt('--as', None), int(opt('--spin', 0)))
     if a and a[0] == '--undo': shutil.copy(OLD + a[1] + '.webp', IMG + a[1] + '.webp'); return print('stand-in restored:', a[1])
     f = [x for x in a if not x.startswith('--')]
     if len(f) != 2: raise SystemExit(__doc__)
