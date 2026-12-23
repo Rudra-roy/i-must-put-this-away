@@ -13,7 +13,7 @@ const say = async (o = {}) => { // the next line of this beat: write, tick, wait
   J.at = J.hist.length; tickOff();
 };
 const lines = async (n, o) => { while (n--) await say(o); };
-const john = async (o = {}) => { const e = items[at++]; speak(e.j, { vol: o.vol ?? .95, lp: o.lp, pan: o.pan }); await caption(e.text, { ...o, ms: Math.max(o.ms || 0, 0) }); };
+const john = async (o = {}) => { const e = items[at++], ms = await Promise.race([speak(e.j, { vol: o.vol ?? .95, lp: o.lp, pan: o.pan }), wait(700)]); await caption(e.text, { ...o, ms: Math.max(o.ms || 0, (ms || 0) + 250) }); }; // the slip stays until he has finished
 const L_ = (n, a, ms = 900, e = 'io') => to(lay(n), { a }, ms, e);
 const P_ = (id, o, ms = 600, e = 'io') => to(prop(id, {}), o, ms, e);
 const tint = (r, g, b, ms = 2500) => { const o = { r: S.tint[0], g: S.tint[1], b: S.tint[2] }; const p = to(o, { r, g, b }, ms, 'lin'); const iv = setInterval(() => { S.tint = [o.r, o.g, o.b]; if (Math.abs(o.r - r) + Math.abs(o.g - g) + Math.abs(o.b - b) < .5) { S.tint = [r, g, b]; clearInterval(iv); } }, 60); J.el.style.filter = r + g + b < 520 ? 'brightness(.84)' : ''; return p; };

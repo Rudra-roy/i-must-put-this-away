@@ -9,7 +9,7 @@ A playable adaptation of Charlotte Perkins Gilman's "The Yellow Wall-Paper" (189
 | To do this | Run |
 |---|---|
 | Test the whole game | `python3 tools/playtest.py` |
-| Cut a voice recording into lines | Narrator: `tools/vo_pieces.py`, `tools/vo_cut.py`, `tools/vo_edges.py`. John: `tools/split_vo.py john.wav john`. Then `python3 tools/vo_index.py` |
+| Cut a voice recording into lines | Narrator: `tools/vo_pieces.py`, `tools/vo_cut.py`, `tools/vo_edges.py`. John: `tools/john_cut.py`, checked with `tools/john_test.py`. Then `python3 tools/vo_index.py` |
 | Put a drawing into the game | `python3 tools/replace.py photo.jpg john_hand` (names in `planning/drawing_list.md`) |
 | Rebuild the sounds and their credits | `python3 tools/prep_audio.py`, `python3 tools/make_sound_credits.py` |
 | Record the gameplay video | `python3 tools/capture.py` |

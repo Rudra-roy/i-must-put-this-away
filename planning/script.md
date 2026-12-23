@@ -69,7 +69,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > I can tell it what I think, because it is only paper, and paper has never once asked me to lie down.
 
-[JOHN-VO: You rest. I'll do the worrying for both of us.]
+[JOHN-VO: You rest. I will do the worrying for both of us.]
 
 > He does, too. He is very {struck}certain{/struck} careful. He has thought of everything I could possibly want, and in most cases has decided against it.
 
@@ -343,7 +343,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 [SFX: bed springs, a man turning over]
 
-[JOHN-VO: You'll catch cold. Come back to bed.]
+[JOHN-VO: You will catch cold. Come back to bed.]
 
 ### 4.4 A good time to ask
 
@@ -353,7 +353,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > {slow=24}I said that I eat when he is there to see it.
 
-[JOHN-VO: You're mending. I would know.]
+[JOHN-VO: You are mending. I'd know.]
 
 > {slow=24}I said yes, my body is. I said it quite lightly. I said, but John, suppose a person were well in her body, and all the while her{cut}
 
@@ -417,7 +417,7 @@ Straight quotation marks and apostrophes are used in this file. Convert them to 
 
 > I eat. I am quiet. I have something to look forward to in the mornings, and it has put some pink in me.
 
-[JOHN-VO: Look at that appetite. You see what rest can do?]
+[JOHN-VO: Look at the appetite. You see what rest can do?]
 
 > I laughed when he did. I did not tell him whose doing it was.
 

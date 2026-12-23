@@ -11,16 +11,16 @@
 | No. | Beat | Line | Heard | Direction |
 |---|---|---|---|---|
 | 1 | 1.2 | Haunted? At this rent? | From the stairs, going down | Already laughing. Delighted by his own joke, and gone before she can answer. |
-| 2 | 1.3 | You rest. I'll do the worrying for both of us. | Through a shut door | Warm and generous. He thinks this is a present. |
+| 2 | 1.3 | You rest. I will do the worrying for both of us. | Through a shut door | Warm and generous. He thinks this is a present. |
 | 3 | 1.6 and 3.4 | Are you resting, dear? | In the room, near | Light, routine, not really a question. Use the *same take* both times. |
 | 4 | 2.3 | First it's the paper, then the bed, then the bars. Where would we stop? | From the passage | Reasonable, a little amused, doing up a cuff. No weight at all on "bars". |
 | 5 | 2.5 | No writing today. We agreed. | Very close, behind her | Gentle, as if reminding a child about shoes. "We agreed" is kind, not sharp. |
 | 6 | 3.2 | You did splendidly. Only a little tired. | Across the room | Proud, and partly for other people to hear. |
 | 7 | 3.3 | He's a very good man. It's only something to think about. | Over his shoulder, leaving | Casual, a little too casual. He knows it frightens her and hopes that being breezy will help. |
-| 8 | 4.3 | You'll catch cold. Come back to bed. | From the bed, behind her | Half asleep, slurred, tender. |
-| 9 | 4.4 | You're mending. I would know. | In the dark, near | Certain and soothing. The matter is closed. |
+| 8 | 4.3 | You will catch cold. Come back to bed. | From the bed, behind her | Half asleep, slurred, tender. |
+| 9 | 4.4 | You are mending. I'd know. | In the dark, near | Certain and soothing. The matter is closed. |
 | 10 | 4.4 | Never say that. Not even to me. | In the dark, very near | The only time he is frightened before chapter 6. Quiet and quick. Do not shout. |
-| 11 | 5.1 | Look at that appetite. You see what rest can do? | Across a table | Truly happy. This should be the nicest he ever sounds. |
+| 11 | 5.1 | Look at the appetite. You see what rest can do? | Across a table | Truly happy. This should be the nicest he ever sounds. |
 | 12 | 6.7 | Are you resting? Darling, this door is locked. | Through a thick door | Starts exactly like line 3, then stops being routine halfway. Puzzled, not yet scared. |
 | 13 | 6.7 | Say something, dear. Anything at all. | Through a thick door, close to the wood | Pleading. He has never before asked her to speak. |
 | 14 | 6.8 | What have you done? | In the open doorway | Almost no voice. A real question. |

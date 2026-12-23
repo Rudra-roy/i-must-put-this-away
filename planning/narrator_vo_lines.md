@@ -90,7 +90,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c1_014` I can tell it what I think, because it is only paper, and paper has never once asked me to lie down.
 
-*(before this: [JOHN-VO: You rest. I'll do the worrying for both of us.])*
+*(before this: [JOHN-VO: You rest. I will do the worrying for both of us.])*
 
 `c1_015` He does, too. He is very certain — careful. He has thought of everything I could possibly want, and in most cases has decided against it.  
    ↳ *SELF-CORRECTION: say 'certain', a tiny hitch, then correct to 'careful'.*
@@ -421,7 +421,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 **Beat 4.4**
 
-*(before this: [JOHN-VO: You'll catch cold. Come back to bed.])*
+*(before this: [JOHN-VO: You will catch cold. Come back to bed.])*
 
 `c4_009` It seemed a good time. He is kinder in the dark. I asked if he would please take me home.  
    ↳ *SLOW: speak more slowly than normal (a little slower).*
@@ -432,7 +432,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 `c4_011` I said that I eat when he is there to see it.  
    ↳ *SLOW: speak more slowly than normal (a little slower).*
 
-*(before this: [JOHN-VO: You're mending. I would know.])*
+*(before this: [JOHN-VO: You are mending. I'd know.])*
 
 `c4_012` I said yes, my body is. I said it quite lightly. I said, but John, suppose a person were well in her body, and all the while her  
    ↳ *INTERRUPTED: stop on the last word as if John walked in. Do not finish the thought, do not drop your voice. SLOW: speak more slowly than normal (a little slower).*
@@ -513,7 +513,7 @@ The ID in backticks is for me. Notes in italics are directions, not words to rea
 
 `c5_002` I eat. I am quiet. I have something to look forward to in the mornings, and it has put some pink in me.
 
-*(before this: [JOHN-VO: Look at that appetite. You see what rest can do?])*
+*(before this: [JOHN-VO: Look at the appetite. You see what rest can do?])*
 
 `c5_003` I laughed when he did. I did not tell him whose doing it was.
 
